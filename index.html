@@ -347,7 +347,7 @@ table.ra-grid tr.addrow td{color:#888;font-style:italic;cursor:pointer;}
    LOGICAL — CAO / FAO / DAO Menuiserie Aluminium
    02 — NOYAU : données, modèle arborescent, géométrie, nomenclature, prix
    ===================================================================== */
-const APP = { name: 'LOGICAL', ver: '6.5', key: 'LOGICAL_STATE_V5' };
+const APP = { name: 'LOGICAL', ver: '7.0', key: 'LOGICAL_STATE_V5' };
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -374,7 +374,74 @@ function defaultDB() {
       { code: 'CHAMP-AN', name: 'Champagne Anodisé', hex: '#cbb994', dark: false, pct: 12 },
       { code: 'RAL 8014', name: 'Brun Sépia / Marron Atelier', hex: '#4f3a2d', dark: true, pct: 8 },
       { code: 'RAL 5015', name: 'Bleu Ciel / Azur', hex: '#2271b3', dark: true, pct: 8 },
-      { code: 'RAL 6005', name: 'Vert Mousse', hex: '#1f3a2e', dark: true, pct: 8 }
+      { code: 'RAL 6005', name: 'Vert Mousse', hex: '#1f3a2e', dark: true, pct: 8 },
+      { code: 'RAL 9005', name: 'Noir Foncé', hex: '#0e0e10', dark: true, pct: 8 },
+      { code: 'RAL 9010', name: 'Blanc Pur', hex: '#f4f4ee', dark: false, pct: 0 },
+      { code: 'RAL 9001', name: 'Blanc Crème', hex: '#e9e0d2', dark: false, pct: 0 },
+      { code: 'RAL 9002', name: 'Blanc Gris', hex: '#d7d5cb', dark: false, pct: 0 },
+      { code: 'RAL 9006', name: 'Aluminium Blanc', hex: '#a5a8a6', dark: false, pct: 8 },
+      { code: 'RAL 9007', name: 'Aluminium Gris', hex: '#8f8f8c', dark: false, pct: 8 },
+      { code: 'RAL 7001', name: 'Gris Argent', hex: '#8c969d', dark: true, pct: 8 },
+      { code: 'RAL 7004', name: 'Gris Signalisation', hex: '#9a9b9b', dark: false, pct: 8 },
+      { code: 'RAL 7011', name: 'Gris Fer', hex: '#52595d', dark: true, pct: 8 },
+      { code: 'RAL 7012', name: 'Gris Basalte', hex: '#575d5e', dark: true, pct: 8 },
+      { code: 'RAL 7015', name: 'Gris Ardoise', hex: '#51565c', dark: true, pct: 8 },
+      { code: 'RAL 7021', name: 'Gris Noir', hex: '#2f3234', dark: true, pct: 8 },
+      { code: 'RAL 7022', name: 'Gris Terre d\'Ombre', hex: '#4b4d46', dark: true, pct: 8 },
+      { code: 'RAL 7024', name: 'Gris Graphite', hex: '#474a50', dark: true, pct: 8 },
+      { code: 'RAL 7030', name: 'Gris Pierre', hex: '#8b8c7a', dark: false, pct: 8 },
+      { code: 'RAL 7032', name: 'Gris Silex', hex: '#b8b799', dark: false, pct: 8 },
+      { code: 'RAL 7037', name: 'Gris Poussière', hex: '#7d7f7d', dark: false, pct: 8 },
+      { code: 'RAL 7038', name: 'Gris Agate', hex: '#b0b0a9', dark: false, pct: 8 },
+      { code: 'RAL 7039', name: 'Gris Quartz', hex: '#6c6960', dark: true, pct: 8 },
+      { code: 'RAL 7040', name: 'Gris Fenêtre', hex: '#9da3a6', dark: false, pct: 8 },
+      { code: 'RAL 7044', name: 'Gris Soie', hex: '#cac4b0', dark: false, pct: 8 },
+      { code: 'RAL 1013', name: 'Blanc Perle', hex: '#eae6ca', dark: false, pct: 8 },
+      { code: 'RAL 1015', name: 'Ivoire Clair', hex: '#e6d2b5', dark: false, pct: 8 },
+      { code: 'RAL 1019', name: 'Beige Gris', hex: '#9e9764', dark: false, pct: 8 },
+      { code: 'RAL 1014', name: 'Ivoire', hex: '#dfcea1', dark: false, pct: 8 },
+      { code: 'RAL 1021', name: 'Jaune Colza', hex: '#f3da0b', dark: false, pct: 8 },
+      { code: 'RAL 2004', name: 'Orange Pur', hex: '#e75b12', dark: true, pct: 8 },
+      { code: 'RAL 3000', name: 'Rouge Feu', hex: '#a72920', dark: true, pct: 8 },
+      { code: 'RAL 3003', name: 'Rouge Rubis', hex: '#9b111e', dark: true, pct: 8 },
+      { code: 'RAL 3004', name: 'Rouge Pourpre', hex: '#6b1c23', dark: true, pct: 8 },
+      { code: 'RAL 3005', name: 'Rouge Vin', hex: '#59191f', dark: true, pct: 8 },
+      { code: 'RAL 5002', name: 'Bleu Outremer', hex: '#20214f', dark: true, pct: 8 },
+      { code: 'RAL 5003', name: 'Bleu Saphir', hex: '#1d1e33', dark: true, pct: 8 },
+      { code: 'RAL 5010', name: 'Bleu Gentiane', hex: '#0e4c92', dark: true, pct: 8 },
+      { code: 'RAL 5012', name: 'Bleu Clair', hex: '#3b83bd', dark: true, pct: 8 },
+      { code: 'RAL 6005 B', name: 'Vert Mousse (alt.)', hex: '#2f4538', dark: true, pct: 8 },
+      { code: 'RAL 6009', name: 'Vert Sapin', hex: '#27352a', dark: true, pct: 8 },
+      { code: 'RAL 6011', name: 'Vert Réséda', hex: '#587246', dark: true, pct: 8 },
+      { code: 'RAL 6021', name: 'Vert Pâle', hex: '#89ac76', dark: false, pct: 8 },
+      { code: 'RAL 8003', name: 'Brun Argile', hex: '#7e4b26', dark: true, pct: 8 },
+      { code: 'RAL 8011', name: 'Brun Noisette', hex: '#5a3a29', dark: true, pct: 8 },
+      { code: 'RAL 8016', name: 'Brun Acajou', hex: '#4c2f27', dark: true, pct: 8 },
+      { code: 'RAL 8017', name: 'Brun Chocolat', hex: '#45322e', dark: true, pct: 8 },
+      { code: 'RAL 8019', name: 'Brun Gris', hex: '#403a3a', dark: true, pct: 8 },
+      { code: 'RAL 8022', name: 'Brun Noir', hex: '#212121', dark: true, pct: 8 },
+      { code: 'SABLE-NOIR', name: 'Noir Sablé (2100)', hex: '#202124', dark: true, pct: 10 },
+      { code: 'SABLE-GRIS', name: 'Gris Sablé (2900)', hex: '#4a4f54', dark: true, pct: 10 },
+      { code: 'SABLE-BRONZE', name: 'Bronze Sablé', hex: '#5b4a3f', dark: true, pct: 10 },
+      { code: 'SABLE-CHAMP', name: 'Champagne Sablé', hex: '#b9a98b', dark: false, pct: 10 },
+      { code: 'SABLE-BLANC', name: 'Blanc Sablé', hex: '#ecebe5', dark: false, pct: 10 },
+      { code: 'ANOD-INOX', name: 'Anodisé Inox', hex: '#a9acb0', dark: false, pct: 12 },
+      { code: 'ANOD-NOIR', name: 'Anodisé Noir', hex: '#1a1a1c', dark: true, pct: 14 },
+      { code: 'ANOD-OR', name: 'Anodisé Or', hex: '#c9a44c', dark: false, pct: 14 },
+      { code: 'ANOD-BRONZE-C', name: 'Anodisé Bronze Clair', hex: '#7a6551', dark: true, pct: 14 },
+      { code: 'ANOD-GRIS', name: 'Anodisé Gris', hex: '#6f7378', dark: true, pct: 14 },
+      { code: 'BOIS-CHENE-D', name: 'Effet bois Chêne Doré', hex: '#a9753c', dark: true, pct: 18 },
+      { code: 'BOIS-CHENE-C', name: 'Effet bois Chêne Clair', hex: '#c79b62', dark: false, pct: 18 },
+      { code: 'BOIS-CHENE-F', name: 'Effet bois Chêne Foncé', hex: '#5e3a1f', dark: true, pct: 18 },
+      { code: 'BOIS-NOYER', name: 'Effet bois Noyer', hex: '#4a2f1c', dark: true, pct: 18 },
+      { code: 'BOIS-ACAJOU', name: 'Effet bois Acajou', hex: '#6b2e1f', dark: true, pct: 18 },
+      { code: 'BOIS-TECK', name: 'Effet bois Teck', hex: '#8a5a2b', dark: true, pct: 18 },
+      { code: 'BOIS-WENGE', name: 'Effet bois Wengé', hex: '#2e211b', dark: true, pct: 18 },
+      { code: 'LAQ-BRILL-BL', name: 'Laqué brillant Blanc', hex: '#fbfbf8', dark: false, pct: 10 },
+      { code: 'LAQ-BRILL-NO', name: 'Laqué brillant Noir', hex: '#08080a', dark: true, pct: 10 },
+      { code: 'METAL-ARG', name: 'Métallisé Argent', hex: '#b4b8bd', dark: false, pct: 12 },
+      { code: 'METAL-ANTH', name: 'Métallisé Anthracite', hex: '#41454a', dark: true, pct: 12 },
+      { code: 'CORTEN', name: 'Aspect Corten', hex: '#8a4b2a', dark: true, pct: 16 }
     ],
     suppliers: [
       { code: 'RA', name: 'Ra — gamme standard', contact: '', note: 'Profilés RA311 / RA352 / RA350…' },
@@ -556,7 +623,7 @@ function defaultDB() {
       { code: 'MIN_SECTION', desc: 'Dimension minimale de section (mm)', value: 60 }
     ],
     ruleModels: [{ code: 'MOD-HW', desc: 'Modèle règle quincaillerie' }, { code: 'MOD-MSG', desc: 'Modèle règle message' }],
-    catalogue: [],
+    catalogue: [], gammeCustom: {},
     extProps: [{ code: 'REF', name: 'Référence client', type: 'texte', set: 'STD' }, { code: 'OBS', name: 'Observation chantier', type: 'texte', set: 'STD' }, { code: 'NIV', name: 'Niveau / étage', type: 'texte', set: 'STD' }], extSets: [{ code: 'STD', name: 'Ensemble standard' }],
     aliases: [{ code: 'RA311', alias: 'DORM-48' }, { code: 'RA352', alias: 'OUV-FEN' }],
     stocks: [{ code: 'RA311', desc: 'Dormant (Ép. 48 mm)', bars: 0, unit: 'barres', min: 0 }, { code: 'RA352', desc: 'Châssis Fenêtre', bars: 0, unit: 'barres', min: 0 }],
@@ -593,7 +660,7 @@ let DB = defaultDB();
 const OPT0 = {
   clickTol: 1.5, perSheet: 2, hideSupplier: true, paneDims: false, gridOn: true, gridStep: 28, gridColor: '#e7edf5', bg: '#ffffff', lw: 1, dimFont: 15, dimBold: false, lblFont: 9,
   symColor: '#0055ff', dimColor: '#111111', selColor: '#22c55e', glassColor: '#b8ffff', panelColor: '#d0d7de', textColor: '#111111',
-  showSymbols: true, showProfCode: false, showProfDesig: false, showGlassName: false, showCj: true, showHandles: true, showLetters: true, hatch: false, detail: 'normal', fontFamily: 'Segoe UI',
+  showSymbols: true, showProfCode: false, showProfDesig: false, showGlassName: false, showCj: true, showHandles: true, showHinges: true, showLetters: true, hatch: false, detail: 'normal', fontFamily: 'Segoe UI',
   repFont: 'Arial', repSize: 11, repColor: '#005a9e',
   company: { name: 'SOMALU', slogan: 'Menuiserie Aluminium & Verre', addr: 'Antananarivo, Madagascar', tel: '', email: '', nif: '', stat: '', logo: '' },
   tva: 20, validity: 30, payment: '50 % à la commande, solde à la livraison',
@@ -607,9 +674,17 @@ const TP = c => { const r = DB.techParams.find(t => t.code === c); return r ? nu
 /* ------------------------------ MODÈLE ARBORESCENT ------------------------------ */
 const isSliding = op => op.startsWith('Coulissant');
 const isDoor = op => op.startsWith('Porte');
+function hingeN(cell, op, h) {
+  const n = (cell.node || cell).hinges; if (n != null && n >= 0) return n;
+  if (isFixedLike(op) || isSliding(op) || op === 'Basculant') return 0;
+  if (isDoor(op)) return h > 2400 ? 4 : 3;
+  if (op === 'Soufflet' || op === 'Projection') return 2;
+  return h > 1800 ? 3 : 2;
+}
+const isDbl = op => op === 'Double Battant' || op === 'Porte Double';
 const isTilt = op => op === 'Soufflet' || op === 'Projection' || op === 'Basculant';
 const handleFor = op => (op === 'Fixe' || op === 'Jalousie' || op === 'Persienne') ? '' : isSliding(op) ? 'Poignée Coulissante' : isDoor(op) ? 'Poignée Porte' : 'Poignée Simple';
-const OPENINGS = ['Fixe', 'Battant Gauche', 'Battant Droit', 'Soufflet', 'Oscillo-battant', 'Double Battant', 'Coulissant Gauche', 'Coulissant Droit', 'Porte Gauche', 'Porte Droite', 'Basculant', 'Projection', 'Jalousie', 'Persienne'];
+const OPENINGS = ['Fixe', 'Battant Gauche', 'Battant Droit', 'Soufflet', 'Oscillo-battant', 'Double Battant', 'Coulissant Gauche', 'Coulissant Droit', 'Porte Gauche', 'Porte Droite', 'Porte Double', 'Basculant', 'Projection', 'Jalousie', 'Persienne'];
 const isFixedLike = op => op === 'Fixe' || op === 'Jalousie' || op === 'Persienne';
 
 function C(o) {
@@ -645,7 +720,11 @@ function allSplits(comp) { const out = []; (function r(n) { if (n.t === 's') { o
 
 /* ------------------------------ ACCÈS CATALOGUES ------------------------------ */
 /* couvre-joint par côté : comp.cjOff[side]=true => supprimé */
-const cjSides = comp => { const on = !!comp.cj && !comp.shape, off = comp.cjOff || {}; return { T: on && !off.T, B: on && !off.B, L: on && !off.L, R: on && !off.R }; };
+function asmJunctionSides(c) {   // côtés de jonction entre châssis assemblés : pas de couvre-joint (il reste filant sur les autres côtés)
+  const p = (typeof getProject === 'function') ? getProject() : null, o = {}, opp = { R: 'L', L: 'R', T: 'B', B: 'T'}; if (!p || !c) return o;
+  if (c.asm && p.components.some(y => y.id === c.asm.to)) o[opp[c.asm.side]] = 1; p.components.forEach(x => { if (x.asm && x.asm.to === c.id) o[x.asm.side] = 1; }); return o;
+}
+const cjSides = comp => { const on = !!comp.cj && !comp.shape, off = Object.assign({}, comp.cjOff || {}, asmJunctionSides(comp)); return { T: on && !off.T, B: on && !off.B, L: on && !off.L, R: on && !off.R }; };
 const pf = c => DB.profiles.find(p => p.code === c) || (typeof gamProf === 'function' && gamProf(c)) || DB.profiles[0];
 const gl = c => DB.glasses.find(g => g.code === c) || DB.glasses[0];
 const colorOf = comp => DB.colors.find(c => c.code === comp.color) || DB.colors[0];
@@ -762,7 +841,7 @@ function sashRects(cell, ap) {
   const op = cell.opening; if (isFixedLike(op)) return [];
   const g = TP('SASH_GAP') / 2;
   const r = { x: ap.x + g, y: ap.y + g, w: ap.w - 2 * g, h: ap.h - 2 * g };
-  if (op === 'Double Battant') { const w = (r.w - 2) / 2; return [{ x: r.x, y: r.y, w, h: r.h, side: 'L' }, { x: r.x + w + 2, y: r.y, w, h: r.h, side: 'R' }]; }
+  if (isDbl(op)) { const w = (r.w - 2) / 2; return [{ x: r.x, y: r.y, w, h: r.h, side: 'L' }, { x: r.x + w + 2, y: r.y, w, h: r.h, side: 'R' }]; }
   return [r];
 }
 /* panes : un ou deux vitrages par cellule */
@@ -927,7 +1006,7 @@ function analyse(comp) {
   L.pieces.forEach(pc => cut(pc.prof, pc.len, pc.ang, pc.baseName + (pc.nRuns > 1 ? ` (${pc.k + 1}/${pc.nRuns})` : ''), 'Dormant'));
   addHW('RA404', Math.min(4, L.pieces.length), 'Dormant');
   { const nS = leaves(comp).filter(l => isSliding(l.opening)).length; if (nS) addHW('RA-VRL', Math.max(2, nS - 1), 'Coulissant');
-    const nD = leaves(comp).filter(l => l.opening === 'Double Battant').length; if (nD) addHW('RA-LOQ', nD, 'Battant'); }
+    const nD = leaves(comp).filter(l => isDbl(l.opening)).length; if (nD) addHW('RA-LOQ', nD, 'Battant'); }
   if (comp.shape) {
     for (let i = A.cuts.length - 1; i >= 0; i--) if (/dormant|seuil/i.test(A.cuts[i].desc || '') && !/coulissant/i.test(A.cuts[i].desc || '')) A.cuts.splice(i, 1);
     let cint = 0; shapeEdges(comp).forEach(e => { cut(P.frame, Math.round(e.len), e.ang, 'Dormant ' + e.n, 'Dormant'); if (e.arc) cint += e.len / 1000; });
@@ -974,13 +1053,14 @@ function analyse(comp) {
     });
     // quincaillerie
     const h = sashes[0] ? sashes[0].h : ap.h, w = sashes[0] ? sashes[0].w : ap.w;
-    if (op.startsWith('Battant')) { addHW('RA194', 2, id); addHW('RA139', cell.noHandle ? 0 : 1, id); addHW('RA180', 1, id); addHW('RA206', 1, id); lab('HL-BH', 0.35); }
-    else if (op === 'Oscillo-battant') { addHW('RA194', 2, id); addHW('RA139', cell.noHandle ? 0 : 1, id); addHW('RA180', 1, id); addHW('RA206', 1, id); addHW('RA-OSC', 1, id); lab('HL-BH', 0.5); }
-    else if (op === 'Double Battant') { addHW('RA194', 4, id); addHW('RA139', cell.noHandle ? 0 : 1, id); addHW('RA180', 2, id); addHW('RA206', 1, id); lab('HL-BH', 0.6); }
-    else if (op === 'Soufflet' || op === 'Projection') { addHW('RA139', cell.noHandle ? 0 : 1, id); addHW('RA-CMP', 2, id); lab('HL-BH', 0.3); }
+    if (op.startsWith('Battant')) { addHW('RA194', hingeN(cell, op, h), id); addHW('RA139', cell.noHandle ? 0 : 1, id); addHW('RA180', 1, id); addHW('RA206', 1, id); lab('HL-BH', 0.35); }
+    else if (op === 'Oscillo-battant') { addHW('RA194', hingeN(cell, op, h), id); addHW('RA139', cell.noHandle ? 0 : 1, id); addHW('RA180', 1, id); addHW('RA206', 1, id); addHW('RA-OSC', 1, id); lab('HL-BH', 0.5); }
+    else if (op === 'Double Battant') { addHW('RA194', 2 * hingeN(cell, op, h), id); addHW('RA139', cell.noHandle ? 0 : 1, id); addHW('RA180', 2, id); addHW('RA206', 1, id); lab('HL-BH', 0.6); }
+    else if (op === 'Soufflet' || op === 'Projection') { addHW('RA139', cell.noHandle ? 0 : 1, id); addHW('RA-CMP', hingeN(cell, op, h), id); lab('HL-BH', 0.3); }
     else if (op === 'Basculant') { addHW('RA139', cell.noHandle ? 0 : 1, id); addHW('RA-PIV', 2, id); lab('HL-BH', 0.4); }
     else if (isSliding(op)) { addHW('RA-GAL', 2, id); addHW('RA-FRM', 1, id); addHW('RA-BRS', ((w + h) * 2) / 1000, id); lab('HL-CD-SO', 0.5); }
-    else if (isDoor(op)) { addHW('RA208', 3, id); addHW('RA203', 1, id); if (cell.serrure !== false) addHW('RA205', 1, id); addHW('RA206', 1, id); addHW('RA212', cell.noHandle ? 0 : 1, id); addHW('RA202', 1, id); lab('HL-CD-D', 1.0); }
+    else if (op === 'Porte Double') { addHW('RA208', 2 * hingeN(cell, op, h), id); addHW('RA203', 2, id); if (cell.serrure !== false) addHW('RA205', 1, id); addHW('RA206', 1, id); addHW('RA212', cell.noHandle ? 0 : 1, id); addHW('RA202', 2, id); lab('HL-CD-D', 2.0); }
+    else if (isDoor(op)) { addHW('RA208', hingeN(cell, op, h), id); addHW('RA203', 1, id); if (cell.serrure !== false) addHW('RA205', 1, id); addHW('RA206', 1, id); addHW('RA212', cell.noHandle ? 0 : 1, id); addHW('RA202', 1, id); lab('HL-CD-D', 1.0); }
     if (!isFixedLike(op)) {
       DB.hwRules.forEach(r => {
         if (r.system && r.system !== comp.hwSystem) return;
@@ -1163,6 +1243,10 @@ function drawComp(cv, comp, o) {
     if (o.selEdge) { const sg = L.segs.find(q => q.uid === o.selEdge.uid && q.side === o.selEdge.side); if (sg) { const hz = sg.side === 'T' || sg.side === 'B', f = sg.face || L.F; const r = hz ? R(sg.a0, sg.side === 'T' ? 0 : H - f, sg.a1 - sg.a0, f) : R(sg.side === 'L' ? 0 : W - f, sg.a0, f, sg.a1 - sg.a0); ctx.save(); ctx.strokeStyle = OPT.selColor; ctx.lineWidth = 3; ctx.setLineDash([]); ctx.strokeRect(r.x, r.y, r.w, r.h); ctx.fillStyle = 'rgba(34,197,94,.25)'; ctx.fillRect(r.x, r.y, r.w, r.h); ctx.restore(); } }
     ctx.strokeStyle = th.line; ctx.lineWidth = lw;
   };
+  if (comp.gal && o.symbols !== false && !comp.shape) {   // galandage suspendu : poche dans le mur (hachures) + vantail fantôme + rail suspendu
+    const pw = Math.min(comp.width / (comp.gal === 2 ? 2.4 : 1.4), 900), sides = comp.gal === 2 ? ['L', 'R'] : [comp.galSide || 'R'];
+    ctx.save(); sides.forEach(sd => { const q = R(sd === 'R' ? comp.width : -pw, 0, pw, comp.height); ctx.fillStyle = 'rgba(120,120,120,.10)'; ctx.fillRect(q.x, q.y, q.w, q.h); ctx.strokeStyle = '#8a8f98'; ctx.lineWidth = 1; ctx.setLineDash([6, 4]); ctx.strokeRect(q.x, q.y, q.w, q.h); ctx.setLineDash([]); ctx.beginPath(); for (let t = -q.h; t < q.w; t += 10) { ctx.moveTo(q.x + Math.max(0, t), q.y + Math.max(0, -t)); ctx.lineTo(q.x + Math.min(q.w, t + q.h), q.y + Math.min(q.h, q.w - t)); } ctx.strokeStyle = 'rgba(120,120,120,.35)'; ctx.stroke(); }); ctx.restore();
+  }
   if (comp.cj && o.cj !== false && OPT.showCj !== false && !comp.shape) { const e = +comp.cj, cs = cjSides(comp), off = comp.cjOff || {}; ctx.save(); ctx.lineWidth = lw;
     const P = (x, y) => { const q = R(x, y, 0, 0); return [q.x, q.y]; };
     ['T', 'B', 'L', 'R'].forEach(sd => { const hz = sd === 'T' || sd === 'B', a = (hz ? cs.L : cs.T) ? e : 0, b = (hz ? cs.R : cs.B) ? e : 0; let pts;
@@ -1214,7 +1298,7 @@ function drawComp(cv, comp, o) {
       }
     });
     drawMosq(ctx, cell, panes, R, th, o);
-    // symbole châssis fixe : croix en pointillés au centre du vitrage
+    // symbole châssis fixe : croix en pointillés
     if (o.symbols && OPT.showSymbols && cell.opening === 'Fixe' && !isPan && !cell.sp) {
       panes.forEach(pn => { const g = R(pn.g.x, pn.g.y, pn.g.w, pn.g.h), cx = g.x + g.w / 2, cy = g.y + g.h / 2, a = Math.min(18, g.w / 5, g.h / 5); ctx.save(); ctx.strokeStyle = OPT.symColor; ctx.lineWidth = Math.max(1, lw); ctx.setLineDash([5, 3]); ctx.beginPath(); ctx.moveTo(cx - a * 1.6, cy); ctx.lineTo(cx + a * 1.6, cy); ctx.moveTo(cx, cy - a); ctx.lineTo(cx, cy + a); ctx.stroke(); ctx.restore(); });
     }
@@ -1227,19 +1311,20 @@ function drawComp(cv, comp, o) {
         ctx.save(); ctx.strokeStyle = OPT.symColor; ctx.lineWidth = Math.max(1, lw); ctx.setLineDash([6, 4]);
         const L_ = rg.x, T_ = rg.y, R_ = rg.x + rg.w, B_ = rg.y + rg.h, cx = (L_ + R_) / 2, cy = (T_ + B_) / 2;
         // côté charnière (en vue extérieure, gauche = charnière à gauche)
-        let hingeLeft = op.endsWith('Gauche') || op === 'Oscillo-battant' || (op === 'Double Battant' && k === 0);
-        if (op === 'Double Battant') hingeLeft = k === 0;
+        let hingeLeft = op.endsWith('Gauche') || op === 'Oscillo-battant' || (isDbl(op) && k === 0);
+        if (isDbl(op)) hingeLeft = k === 0;
         if (op.endsWith('Droit') || op.endsWith('Droite')) hingeLeft = false;
         if (o.mirror) hingeLeft = !hingeLeft;
         const hH = (cell.node || cell).handleH, cyh = hH > 0 ? Math.min(B_ - 4, Math.max(T_ + 4, B_ - hH * S)) : cy;
         const apex = (hx) => { ctx.beginPath(); ctx.moveTo(hx ? L_ : R_, T_); ctx.lineTo(hx ? R_ : L_, cyh); ctx.lineTo(hx ? L_ : R_, B_); ctx.stroke(); };
         if (isSliding(op)) {
-          ctx.setLineDash([]); ctx.lineWidth = Math.max(1.5, lw * 1.5);
-          const dir = (op.endsWith('Gauche')) !== o.mirror ? -1 : 1, ax = cx - dir * rg.w * .25, bx = cx + dir * rg.w * .25;
-          ctx.beginPath(); ctx.moveTo(ax, cy); ctx.lineTo(bx, cy); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(bx - dir * 10, cy - 6); ctx.lineTo(bx, cy); ctx.lineTo(bx - dir * 10, cy + 6); ctx.stroke();
-        } else if (op === 'Soufflet' || op === 'Projection') {
+          ctx.setLineDash([]); ctx.strokeStyle = '#1e6fd9'; ctx.fillStyle = '#1e6fd9'; ctx.lineWidth = Math.max(1.5, lw * 1.5);
+          const dir = (op.endsWith('Gauche')) !== !!o.mirror ? -1 : 1, len = Math.min((R_ - L_) * .3, 60), hd = Math.max(5, len * .25); ctx.beginPath(); ctx.moveTo(cx - dir * len / 2, cy); ctx.lineTo(cx + dir * len / 2, cy); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx + dir * len / 2, cy); ctx.lineTo(cx + dir * len / 2 - dir * hd, cy - hd * .6); ctx.lineTo(cx + dir * len / 2 - dir * hd, cy + hd * .6); ctx.closePath(); ctx.fill();
+        } else if (op === 'Soufflet') {   // charnières en bas, sommet du triangle en haut = côté poignée
           ctx.beginPath(); ctx.moveTo(L_, B_); ctx.lineTo(cx, T_); ctx.lineTo(R_, B_); ctx.stroke();
+        } else if (op === 'Projection') {   // projetant : charnières en haut, sommet en bas = côté poignée
+          ctx.beginPath(); ctx.moveTo(L_, T_); ctx.lineTo(cx, B_); ctx.lineTo(R_, T_); ctx.stroke();
         } else if (op === 'Basculant') {
           ctx.beginPath(); ctx.moveTo(L_, cy); ctx.lineTo(R_, cy); ctx.stroke(); ctx.setLineDash([]); ctx.strokeRect(cx - 3, cy - 3, 6, 6);
         } else {
@@ -1247,13 +1332,23 @@ function drawComp(cv, comp, o) {
           if (op === 'Oscillo-battant') { ctx.beginPath(); ctx.moveTo(L_, B_); ctx.lineTo(cx, T_); ctx.lineTo(R_, B_); ctx.stroke(); }
         }
         ctx.restore();
+        // paumelles : sur le côté charnière (battants, portes) ou en bas / haut (soufflet / projetant)
+        if (OPT.showHinges !== false && pn.sash && !(cell.node || cell).noHinge && !isSliding(op) && op !== 'Basculant') {
+          const sh = R(pn.sash.x, pn.sash.y, pn.sash.w, pn.sash.h), nh = hingeN(cell, op, pn.sash.h);
+          const hw = Math.max(3, 16 * S), hl = Math.max(7, 70 * S);
+          const hdraw = (hx, hy, hor) => { const w_ = hor ? hl : hw, h_ = hor ? hw : hl; ctx.save(); ctx.setLineDash([]); ctx.fillStyle = '#e5e7eb'; ctx.strokeStyle = '#374151'; ctx.lineWidth = 1; ctx.fillRect(hx - w_ / 2, hy - h_ / 2, w_, h_); ctx.strokeRect(hx - w_ / 2, hy - h_ / 2, w_, h_); ctx.beginPath(); if (hor) { ctx.moveTo(hx - w_ / 2, hy); ctx.lineTo(hx + w_ / 2, hy); } else { ctx.moveTo(hx, hy - h_ / 2); ctx.lineTo(hx, hy + h_ / 2); } ctx.stroke(); ctx.restore(); };
+          const hp = (cell.node || cell).hingePos, gp = pn.g ? R(pn.g.x, pn.g.y, pn.g.w, pn.g.h) : sh, hor0 = op === 'Soufflet' || op === 'Projection';
+          const spread = (len, e1, e2, i) => hp && hp[i] != null ? (hor0 ? (gp.x - sh.x) + hp[i] * gp.w : (gp.y - sh.y) + hp[i] * gp.h) : nh === 1 ? len / 2 : e1 + (len - e1 - e2) * i / (nh - 1);
+          if (op === 'Soufflet' || op === 'Projection') { const hy = op === 'Soufflet' ? sh.y + sh.h : sh.y; for (let i = 0; i < nh; i++) hdraw(sh.x + spread(sh.w, 120 * S, 120 * S, i), hy, true); }
+          else { const hx = hingeLeft ? sh.x : sh.x + sh.w; for (let i = 0; i < nh; i++) hdraw(hx, sh.y + spread(sh.h, 180 * S, 230 * S, i), false); }
+        }
         // poignée / verrou : posés sur le montant de l'ouvrant (jamais sur le vitrage)
-        if (OPT.showHandles && !isSliding(op) && !(cell.node || cell).noHandle && !(op === 'Double Battant' && k === 0)) {
+        if (OPT.showHandles && !isSliding(op) && !(cell.node || cell).noHandle && !(isDbl(op) && k !== ((cell.node || cell).dbHandle === 'G' ? 0 : 1))) {
           const sx0 = pn.sash ? R(pn.sash.x, pn.sash.y, pn.sash.w, pn.sash.h) : null, hs = Math.max(5, 30 * S);
           const stileR = sx0 ? (R_ + sx0.x + sx0.w) / 2 : R_ + 4, stileL = sx0 ? (L_ + sx0.x) / 2 : L_ - 4;
           let hx = hingeLeft ? stileR : stileL;
-          if (op === 'Double Battant') hx = k === 0 ? stileR : stileL;
-          const hy = (op === 'Soufflet' || op === 'Projection') ? (sx0 ? (B_ + sx0.y + sx0.h) / 2 : B_ + 3) : cyh;
+          if (isDbl(op)) hx = k === 0 ? stileR : stileL;
+          const hy = op === 'Soufflet' ? (sx0 ? (T_ + sx0.y) / 2 : T_ - 3) : op === 'Projection' ? (sx0 ? (B_ + sx0.y + sx0.h) / 2 : B_ + 3) : cyh;
           if (op === 'Soufflet' || op === 'Projection') drawHandle3D(ctx, cx, hy, hs, 'H', cell, S);
           else drawHandle3D(ctx, hx, hy, hs, 'V', cell, S, hingeLeft);
           if (cell.antipanic && isDoor(op)) { const sxL = sx0 ? sx0.x : L_, sxR = sx0 ? sx0.x + sx0.w : R_, by = Math.min(B_ - 8, Math.max(T_ + 8, B_ - 1000 * S)); ctx.save(); ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 1; ctx.fillRect(L_ + 4, by - 6, rg.w - 8, 12); ctx.strokeRect(L_ + 4, by - 6, rg.w - 8, 12); ctx.fillStyle = '#991b1b'; ctx.fillRect(L_ + 4, by - 6, 8, 12); ctx.fillRect(R_ - 12, by - 6, 8, 12); ctx.restore(); }
@@ -1420,7 +1515,7 @@ function profileSectionSVG(p, color, size) {
 /* ===== Composants spéciaux : bardage, garde-corps, brise-soleil, volet roulant, rideau métallique, mur rideau, moustiquaire ===== */
 const SP_FAM = {
   bardage: { n: 'Bardage', vars: [['H', 'Horizontal'], ['V', 'Vertical']], widths: [90, 100, 120], pr: 'BRD' },
-  gardecorps: { n: 'Garde-corps', vars: [['vitre-sabot', 'Verre sur sabots (plots)'], ['vitre-profile', 'Verre sur profilé U au sol'], ['barreaux', 'Barreaudé'], ['cable', 'Câbles inox'], ['lisses', 'Lisses horizontales'], ['rampant', 'Rampant (escalier)'], ['U', 'En U (angle)'], ['L', 'En L (angle)']], widths: [110, 120, 150] },
+  gardecorps: { n: 'Garde-corps', vars: [['vitre-sabot', 'Verre avec sabots'], ['vitre-profile', 'Verre sans sabot (profilé U)'], ['barreaux', 'Barreaudé'], ['cable', 'Câbles inox'], ['lisses', 'Lisses horizontales']], widths: [110, 120, 150] },
   brisesoleil: { n: 'Brise-soleil', vars: [['aile', "Lames aile d'avion + cadre"], ['fixe', 'Lames fixes à 45°'], ['orient', 'Lames orientables']], widths: [150, 175, 250] },
   voletroulant: { n: 'Volet roulant', vars: [['alu', 'Lames alu 44 mm'], ['alu61', 'Lames alu 61 mm'], ['motor', 'Motorisé']], widths: [44, 61] },
   rideaumetal: { n: 'Rideau métallique', vars: [['ajoure', 'Lames ajourées'], ['plein', 'Lames pleines'], ['micro', 'Micro-perforé']], widths: [61, 77] },
@@ -1446,30 +1541,7 @@ function drawSpecial(ctx, cell, rg, S, th, o) {
     else for (let b = y; b < y + h - .5; b += pas) R(x, b, w, Math.min(pas, y + h - b), th.fill);
     ctx.strokeStyle = 'rgba(0,0,0,.25)'; const n = cell.spo === 'V' ? 0 : 0;   // clip-joint
   } else if (f === 'gardecorps') {
-    ctx.fillStyle = 'rgba(184,255,255,.0)'; ctx.fillRect(x, y, w, h);
-    const hr = Math.max(4, 40 * S), lis = Math.max(3, 30 * S);
-    if (v === 'vitre-sabot' || v === 'vitre-profile') {
-      ctx.fillStyle = 'rgba(160,230,240,.55)'; ctx.fillRect(x, y + hr, w, h - hr - lis); ctx.strokeRect(x, y + hr, w, h - hr - lis);
-      R(x, y, w, hr, th.fill);   // main courante
-      if (v === 'vitre-sabot') { const n = Math.max(2, Math.round(w / (1200 * S))); for (let i = 0; i <= n; i++) { const px = x + (w - 90 * S) * i / n; R(px, y + h - lis * 2.2, Math.max(5, 90 * S), lis * 2.2, '#888'); } }
-      else R(x, y + h - lis * 1.6, w, lis * 1.6, th.fill);
-    } else if (v === 'cable') {
-      R(x, y, w, hr, th.fill); R(x, y + h - lis, w, lis, th.fill);
-      const n = Math.max(3, Math.round((h - hr - lis) / (110 * S))); ctx.strokeStyle = '#6b7280'; for (let i = 1; i < n; i++) { const yy = y + hr + (h - hr - lis) * i / n; ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke(); }
-      for (let i = 0; i <= Math.max(1, Math.round(w / (1500 * S))); i++) R(x + (w - 40 * S) * i / Math.max(1, Math.round(w / (1500 * S))), y + hr, Math.max(3, 40 * S), h - hr - lis, th.fill);
-    } else if (v === 'lisses') {
-      R(x, y, w, hr, th.fill); R(x, y + h - lis, w, lis, th.fill); const n = 3; for (let i = 1; i <= n; i++) R(x, y + hr + (h - hr - lis) * i / (n + 1) - lis / 2, w, lis, th.fill);
-      for (let i = 0; i <= Math.max(1, Math.round(w / (1500 * S))); i++) R(x + (w - 40 * S) * i / Math.max(1, Math.round(w / (1500 * S))), y + hr, Math.max(3, 40 * S), h - hr - lis, th.fill);
-    } else {   // barreaudé, rampant, U, L : barreaux entre lisses
-      const rp = v === 'rampant', sl = rp ? h * .25 : 0;
-      ctx.beginPath(); const top = i => y + (rp ? sl * (1 - i) : 0);
-      R(x, y + (rp ? 0 : 0), w, hr, th.fill);
-      if (rp) { ctx.fillStyle = th.fill; ctx.beginPath(); ctx.moveTo(x, y + sl + hr); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + hr); ctx.lineTo(x, y + sl + 2 * hr); ctx.closePath(); ctx.fill(); ctx.stroke(); }
-      R(x, y + h - lis, w, lis, th.fill);
-      const n = Math.max(4, Math.round(w / (pas || 110 * S))), bw = Math.max(1.5, 20 * S);
-      for (let i = 0; i <= n; i++) { const bx = x + (w - bw) * i / n, by = rp ? y + sl * (1 - i / n) + hr : y + hr; R(bx, by, bw, y + h - lis - by, th.fill); }
-      if (v === 'U' || v === 'L') { ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(x, y, Math.max(5, 40 * S), h); if (v === 'U') ctx.fillRect(x + w - Math.max(5, 40 * S), y, Math.max(5, 40 * S), h); ctx.fillStyle = th.line; ctx.font = '10px sans-serif'; ctx.fillText(v === 'U' ? 'plan en U' : 'plan en L', x + 8, y + h / 2); }
-    }
+    cell._gcW = 0; drawGC(ctx, cell, x, y, w, h, S, th, lw);
   } else if (f === 'brisesoleil') {
     const lm = Math.max(6, (cell.spw || 150) * S * .9), st = lm * 1.05;
     for (let b = y + 4; b < y + h - lm * .5; b += st) {
@@ -1526,7 +1598,7 @@ function spAnalyse(A, cell, ap, id) {
   const f = cell.sp, d = SP_FAM[f]; if (!d) return;
   const W = ap.w, H = ap.h, area = W * H / 1e6, pas = cell.spw || d.widths[0], push = (code, qty, unit, price, desc, grp) => A.hw.push({ code, qty, pos: id, grp: grp || 'Préfabriqué', unit, price, desc });
   const sp = (DB.specials || []).find(x => x.fam === f && (!x.v || x.v === cell.spv)) || { code: f.toUpperCase(), price: SP_PRICE[f], unit: f === 'gardecorps' ? 'ml' : 'm²', desc: d.n };
-  const qty = sp.unit === 'ml' ? Math.max(.5, W / 1000) : Math.max(.5, area), lbl = `${d.n} — ${(d.vars.find(x => x[0] === cell.spv) || [, ''])[1]}${pas ? ' · pas ' + pas + ' mm' : ''}`;
+  const qty = sp.unit === 'ml' ? Math.max(.5, (f === 'gardecorps' ? gcLen(cell, W) : W) / 1000) : Math.max(.5, area), lbl = `${d.n} — ${(d.vars.find(x => x[0] === cell.spv) || [, ''])[1]}${pas ? ' · pas ' + pas + ' mm' : ''}`;
   push(sp.code, qty, sp.unit, sp.price, lbl);
   if (f === 'bardage') { const vert = cell.spo === 'V', span = vert ? W : H, len = vert ? H : W, n = Math.ceil(span / pas), pr = pf('BRD' + pas) || { code: 'BRD' + pas }; for (let i = 0; i < n; i++) A.cuts.push({ pcode: pr.code, len: Math.round(len), ang: '90', desc: `Lame bardage ${pas} (${id})`, pos: id }); }
   if (f === 'brisesoleil') { const n = Math.ceil(H / (pas * .95)), code = pas === 175 ? 'FS175' : pas === 250 ? 'FS250' : 'FS150'; for (let i = 0; i < n; i++) A.cuts.push({ pcode: code, len: Math.round(W - 40), ang: '90', desc: `Lame aile d'avion ${pas} (${id})`, pos: id }); }
@@ -1539,31 +1611,32 @@ function slSide(L, cr, side) {
 }
 function drawSlidingSash(ctx, cell, cr, L, R, th, S, lw, pn, glassFill, isPan) {
   const s = pn.sash, nL = slSide(L, cr, 'L'), nR = slSide(L, cr, 'R'), gam = (typeof gamOf === 'function' && gamOf({})) || '';
-  const lat = gam === 'ser' ? 62 : 58, mid = 30, tb = gam === 'ser' ? 90 : 63, ov = 16;
-  const x0 = s.x - (nL ? ov : 0), x1 = s.x + s.w, wl = nL ? mid : lat, wr = nR ? mid : lat;
-  const rs = R(x0, s.y, x1 - x0, s.h);
-  ctx.fillStyle = th.sash || th.fill; ctx.fillRect(rs.x, rs.y, rs.w, rs.h); ctx.strokeStyle = th.line; ctx.lineWidth = lw; ctx.strokeRect(rs.x, rs.y, rs.w, rs.h);
-  { const rail = (xa, wa, ya) => { const q = R(xa, ya, wa, 9); ctx.fillStyle = '#6b7280'; ctx.fillRect(q.x, q.y, q.w, q.h); ctx.strokeRect(q.x, q.y, q.w, q.h); ctx.beginPath(); ctx.moveTo(q.x, q.y + q.h / 2); ctx.lineTo(q.x + q.w, q.y + q.h / 2); ctx.strokeStyle = '#d1d5db'; ctx.stroke(); ctx.strokeStyle = th.line; };
-    rail(x0, x1 - x0, s.y - 9); rail(x0, x1 - x0, s.y + s.h);
-    if (!nL) { const q = R(x0 - 6, s.y - 9, 6, s.h + 18); ctx.fillStyle = '#374151'; ctx.fillRect(q.x, q.y, q.w, q.h); }   // arrêt du dormant
-    if (!nR) { const q = R(x1, s.y - 9, 6, s.h + 18); ctx.fillStyle = '#374151'; ctx.fillRect(q.x, q.y, q.w, q.h); } }
+  const lat = gam === 'ser' ? 62 : 58, mid = 30, tb = gam === 'ser' ? 90 : 63;
+  const x0 = s.x, x1 = s.x + s.w, wl = nL ? mid : lat, wr = nR ? mid : lat;
+  const fillC = th.sash || th.fill, bar = (xa, ya, wa, ha) => { const q = R(xa, ya, wa, ha); ctx.fillStyle = fillC; ctx.fillRect(q.x, q.y, q.w, q.h); ctx.strokeStyle = th.line; ctx.lineWidth = lw; ctx.strokeRect(q.x, q.y, q.w, q.h); return q; };
+  // verre, puis traverses haute / basse, puis montants (trait unique, net)
   const g = R(x0 + wl, s.y + tb, x1 - x0 - wl - wr, s.h - 2 * tb);
-  ctx.fillStyle = glassFill; ctx.fillRect(g.x, g.y, g.w, g.h); ctx.strokeRect(g.x, g.y, g.w, g.h);
+  ctx.fillStyle = glassFill; ctx.fillRect(g.x, g.y, g.w, g.h);
   if (isPan) { ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(g.x, g.y, g.w, g.h); }
-  // coupes d'angle à 45° / coupe droite de la traverse : traits aux angles
-  ctx.beginPath(); ctx.moveTo(rs.x, rs.y); ctx.lineTo(g.x, g.y); ctx.moveTo(rs.x + rs.w, rs.y); ctx.lineTo(g.x + g.w, g.y); ctx.moveTo(rs.x, rs.y + rs.h); ctx.lineTo(g.x, g.y + g.h); ctx.moveTo(rs.x + rs.w, rs.y + rs.h); ctx.lineTo(g.x + g.w, g.y + g.h); ctx.stroke();
-  // chicane : crochet (côté droit) et contre-crochet + joint brosse (côté gauche) qui s'accrochent
-  { const hk = (xa, dirR) => { const w = 9, q = R(xa - (dirR ? w : 0), s.y + tb * .6, w, s.h - tb * 1.2); ctx.fillStyle = '#4b5563'; ctx.fillRect(q.x, q.y, q.w, q.h); ctx.strokeStyle = th.line; ctx.lineWidth = lw; ctx.strokeRect(q.x, q.y, q.w, q.h);
-      const lip = R(xa - (dirR ? w + 7 : -w + 0), s.y + tb * .6, 7, 14); ctx.fillRect(lip.x, lip.y, lip.w, lip.h); };
-    if (nR) hk(x1, true);
-    if (nL) { const bx = R(x0 + 4, s.y + tb * .6, 0, s.h - tb * 1.2); ctx.save(); ctx.setLineDash([3, 2]); ctx.strokeStyle = '#111'; ctx.beginPath(); ctx.moveTo(bx.x, bx.y); ctx.lineTo(bx.x, bx.y + bx.h); ctx.stroke(); ctx.restore(); ctx.strokeStyle = th.line; } }
-  // verrou / fermeture sur le montant de rencontre (sur l'ouvrant, pas sur le vitrage)
-  const wantLock = nR || nL, lx = nR ? rs.x + rs.w - wr * S * .5 : rs.x + wl * S * .5, ly = rs.y + rs.h * .5;
-  ctx.fillStyle = '#9ca3af'; ctx.strokeStyle = '#111'; ctx.lineWidth = 1; const hw = Math.max(2, 7 * S), hh = Math.max(8, 70 * S);
-  ctx.fillRect(lx - hw / 2, ly - hh / 2, hw, hh); ctx.strokeRect(lx - hw / 2, ly - hh / 2, hw, hh);
-  if (OPT.showHandles !== false && (cell.lockEnds !== false)) { const e = Math.max(2, 14 * S); [rs.y + rs.h * .22, rs.y + rs.h * .78].forEach(yy => { ctx.fillStyle = '#d1d5db'; ctx.fillRect((nR ? rs.x + rs.w - wr * S : rs.x) + 1, yy - e / 2, Math.max(3, wr * S * .8), e); }); }
+  bar(x0, s.y, x1 - x0, tb); bar(x0, s.y + s.h - tb, x1 - x0, tb);
+  bar(x0, s.y, wl, s.h); bar(x1 - wr, s.y, wr, s.h);
+  ctx.strokeStyle = th.line; ctx.lineWidth = lw; ctx.strokeRect(g.x, g.y, g.w, g.h);
+  // poignée-cuvette : 2 / 3 vantaux = aux extrémités ; 4 vantaux = 2 extrémités + 2 au milieu
+  if (OPT.showHandles === false || cell.lockEnds === false) return;
+  const sl = L.cells.filter(q => isSliding(q.node.opening)).sort((a, b) => a.x0 - b.x0), n = sl.length, idx = sl.findIndex(q => q === cr);
+  let side = null;
+  if (n === 1) side = nL ? 'R' : 'L'; else if (idx === 0) side = 'L'; else if (idx === n - 1) side = 'R'; else if (n >= 4 && n % 2 === 0) side = idx === n / 2 - 1 ? 'R' : idx === n / 2 ? 'L' : null;
+  if (!side) return;
+  const sx = side === 'L' ? x0 + wl / 2 : x1 - wr / 2, pt = R(sx, s.y + (cell.handleY != null ? cell.handleY * s.h : s.h / 2), 0, 0), hw = Math.max(3, 12 * S), hh = Math.max(10, 110 * S);
+  ctx.fillStyle = '#e5e7eb'; ctx.strokeStyle = '#111'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(pt.x - hw / 2, pt.y - hh / 2, hw, hh, hw / 2); ctx.fill(); ctx.stroke();
 }
 
+function blockArrow(ctx, cx, cy, len, dir, filled) {
+  const h = Math.max(6, len * .34), sh = h * .42, hl = h * .8, x0 = cx - dir * len / 2, x1 = cx + dir * len / 2;
+  ctx.save(); ctx.beginPath(); ctx.moveTo(x0, cy - sh / 2); ctx.lineTo(x1 - dir * hl, cy - sh / 2); ctx.lineTo(x1 - dir * hl, cy - h / 2); ctx.lineTo(x1, cy); ctx.lineTo(x1 - dir * hl, cy + h / 2); ctx.lineTo(x1 - dir * hl, cy + sh / 2); ctx.lineTo(x0, cy + sh / 2); ctx.closePath();
+  if (filled) { ctx.fillStyle = '#e00000'; ctx.fill(); } else { ctx.fillStyle = '#fff'; ctx.fill(); }
+  ctx.strokeStyle = '#e00000'; ctx.lineWidth = 1.5; ctx.setLineDash([]); ctx.stroke(); ctx.restore();
+}
 function drawHandle3D(ctx, x, y, hs, dir, cell, S, left) {
   ctx.save(); const lw = 1, col = (cell && cell.handleColor) || 'Blanc', base = /noir/i.test(col) ? ['#4b5563', '#111827'] : /inox|argent|alu/i.test(col) ? ['#f3f4f6', '#9ca3af'] : ['#ffffff', '#cbd5e1'];
   const g = (x0, y0, x1, y1) => { const gr = ctx.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, base[0]); gr.addColorStop(1, base[1]); return gr; };
@@ -1612,6 +1685,7 @@ function shapeEdges(comp) {   // tronçons à débiter : droits (angle) + cintr�
 /* ===== Vue 3D (projection oblique animée du châssis avec épaisseur du dormant) ===== */
 function view3d() {
   const c = getComp(); if (!c) return toast('Aucun composant');
+  { const sn = UI.sel && findNode(c, UI.sel); if (sn && sn.node.sp === 'gardecorps') return gcView(c, sn.node); }
   let g; try { g = asmGroup(c); } catch (e) { g = [c]; } if (!g.length) g = [c];
   const lay = g.length > 1 ? asmLayout(g) : { pos: { [c.id]: { gx: 0, top: 0 } }, GW: c.width, GH: c.height };
   const boxes = [];   // {x0,x1,y0,y1,z0,z1,col,a,kind}
@@ -1675,6 +1749,97 @@ function drawProfLabels(ctx, comp, L, o, px, py, S) {
   ctx.restore();
 }
 
+/* ===== Garde-corps : forme (droit / rampant / L / U), fixation du verre (sabots / sans sabot), vue en perspective ===== */
+function gcCfg(cell) {
+  const v = cell.spv, form = cell.gcForm || ((v === 'rampant' || v === 'U' || v === 'L') ? v : 'droit'), glass = v === 'vitre-sabot' || v === 'vitre-profile';
+  return { form, inf: glass ? 'verre' : v === 'cable' ? 'cable' : v === 'lisses' ? 'lisses' : 'barreaux', fix: cell.gcFix || (v === 'vitre-profile' ? 'sans' : 'sabot'), ret: cell.gcRet || 1000, ang: cell.gcAng || 25 };
+}
+function gcSetInf(cell, inf) { const c = gcCfg(cell); cell.gcForm = c.form; cell.gcFix = c.fix; cell.spv = inf === 'verre' ? (c.fix === 'sans' ? 'vitre-profile' : 'vitre-sabot') : inf === 'cable' ? 'cable' : inf === 'lisses' ? 'lisses' : 'barreaux'; }
+function gcSetFix(cell, fix) { const c = gcCfg(cell); cell.gcForm = c.form; cell.gcFix = fix; if (c.inf === 'verre') cell.spv = fix === 'sans' ? 'vitre-profile' : 'vitre-sabot'; }
+function gcLen(cell, W) { const c = gcCfg(cell); return c.form === 'L' ? W + c.ret : c.form === 'U' ? W + 2 * c.ret : c.form === 'rampant' ? W / Math.cos(c.ang * Math.PI / 180) : W; }
+
+function drawGC(ctx, cell, x, y, w, h, S, th, lw) {
+  const cfg = gcCfg(cell), hr = Math.max(4, 40 * S), lis = Math.max(3, 30 * S), pas = Math.max(3, (cell.spw || 110) * S);
+  const R = (a, b, c, d, fill) => { ctx.fillStyle = fill; ctx.fillRect(a, b, c, d); ctx.strokeRect(a, b, c, d); };
+  ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h);
+  ctx.save(); let X = x, Y = y, W = w, H = h;
+  if (cfg.form === 'rampant') { const drop = Math.min(h * .45, w * Math.tan(cfg.ang * Math.PI / 180)); ctx.translate(x, y + drop); ctx.transform(1, -drop / w, 0, 1, 0, 0); ctx.translate(-x, -y - drop); Y = y + drop; H = h - drop; }
+  if (cfg.inf === 'verre') {
+    ctx.fillStyle = 'rgba(160,230,240,.55)'; ctx.fillRect(X, Y + hr, W, H - hr - lis); ctx.strokeRect(X, Y + hr, W, H - hr - lis);
+    R(X, Y, W, hr, th.fill);
+    if (cfg.fix === 'sabot') { const n = Math.max(2, Math.round(W / (1200 * S))), sw = Math.max(5, 90 * S); for (let i = 0; i <= n; i++) R(X + (W - sw) * i / n, Y + H - lis * 2.2, sw, lis * 2.2, '#888'); }
+    else R(X, Y + H - lis * 1.6, W, lis * 1.6, th.fill);
+  } else {
+    R(X, Y, W, hr, th.fill); R(X, Y + H - lis, W, lis, th.fill);
+    if (cfg.inf === 'barreaux') { const n = Math.max(3, Math.round(W / pas)), bw = Math.max(1.5, 20 * S); for (let i = 0; i <= n; i++) R(X + (W - bw) * i / n, Y + hr, bw, H - hr - lis, th.fill); }
+    else {
+      const k = Math.max(1, Math.round(W / (1500 * S))), pw = Math.max(3, 40 * S);
+      if (cfg.inf === 'cable') { const n = Math.max(3, Math.round((H - hr - lis) / (110 * S))); ctx.strokeStyle = '#6b7280'; for (let i = 1; i < n; i++) { const yy = Y + hr + (H - hr - lis) * i / n; ctx.beginPath(); ctx.moveTo(X, yy); ctx.lineTo(X + W, yy); ctx.stroke(); } ctx.strokeStyle = th.line; }
+      else for (let i = 1; i <= 3; i++) R(X, Y + hr + (H - hr - lis) * i / 4 - lis / 2, W, lis, th.fill);
+      for (let i = 0; i <= k; i++) R(X + (W - pw) * i / k, Y + hr, pw, H - hr - lis, th.fill);
+    }
+  }
+  ctx.restore();
+  if (cfg.form === 'L' || cfg.form === 'U') {   // poteaux d'angle + petit plan de situation
+    const pw = Math.max(5, 60 * S); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(x + w - pw, y, pw, h); if (cfg.form === 'U') ctx.fillRect(x, y, pw, h);
+    if (w > 90 && h > 70) { const pw2 = Math.min(70, w * .4), ph2 = Math.min(40, h * .3), px = x + w / 2 - pw2 / 2, py = y + h / 2 - ph2 / 2, r = Math.min(ph2 * .8, ph2 * cfg.ret / Math.max(1, cell._gcW || cfg.ret * 2));
+      ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fillRect(px - 5, py - 12, pw2 + 10, ph2 + 18); ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.beginPath();
+      if (cfg.form === 'L') { ctx.moveTo(px, py + ph2); ctx.lineTo(px + pw2, py + ph2); ctx.lineTo(px + pw2, py + ph2 - r); } else { ctx.moveTo(px, py + ph2 - r); ctx.lineTo(px, py + ph2); ctx.lineTo(px + pw2, py + ph2); ctx.lineTo(px + pw2, py + ph2 - r); }
+      ctx.stroke(); ctx.fillStyle = '#111'; ctx.font = '9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('plan en ' + cfg.form, px + pw2 / 2, py - 3); }
+  }
+}
+
+function gcView(comp, node) {
+  const L = layoutComp(comp), cr = L.cells.find(q => q.node === node); if (!cr) return toast('Sélectionnez un garde-corps');
+  const ap = cr.ap || { w: cr.x1 - cr.x0, h: cr.y1 - cr.y0 }, W = Math.max(300, ap.w), H = Math.max(500, ap.h), cfg = gcCfg(node), pas = node.spw || 110;
+  const th = themeOf(comp), hex = h => { const m = /^#?([0-9a-f]{6})$/i.exec(String(h || '')); return m ? [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4), 16)] : [70, 70, 75]; };
+  const col = hex(th.fill), tA = cfg.form === 'rampant' ? Math.tan(cfg.ang * Math.PI / 180) : 0, ret = cfg.ret;
+  const segs = cfg.form === 'L' ? [[0, 0, W, 0], [W, 0, W, -ret]] : cfg.form === 'U' ? [[0, -ret, 0, 0], [0, 0, W, 0], [W, 0, W, -ret]] : [[0, 0, W, 0]];
+  const boxes = [], add = (o, u, v, w, c, a, kind) => boxes.push({ o, u, v, w, col: c, a: a == null ? 1 : a, kind });
+  segs.forEach(sg => {
+    const dx0 = sg[2] - sg[0], dz0 = sg[3] - sg[1], Lg = Math.hypot(dx0, dz0), dx = dx0 / Lg, dz = dz0 / Lg, nx = -dz, nz = dx;
+    const P = (t, h) => [sg[0] + dx * t, -(t * tA + h), sg[1] + dz * t], N = k => [nx * k, 0, nz * k], up = k => [0, -k, 0], al = (t0, t1, h) => { const a = P(t0, h), b = P(t1, h); return [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; };
+    const sub = (p, q) => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
+    const bx = (t0, t1, h0, hh, th0, w0, c, a, kind) => { const p0 = P(t0, h0), n = N(-th0 / 2); add([p0[0] + n[0], p0[1], p0[2] + n[2]], al(t0, t1, h0), up(hh), N(th0), c || col, a, kind); };
+    bx(0, Lg, H - 40, 40, 40, 0);   // main courante
+    if (cfg.inf === 'verre') {
+      bx(0, Lg, 80, H - 130, 12, 0, [150, 215, 230], .42, 'g');
+      if (cfg.fix === 'sabot') { const n = Math.max(2, Math.round(Lg / 1000) + 1); for (let i = 0; i < n; i++) { const t = 80 + (Lg - 160) * i / (n - 1); bx(t - 50, t + 50, 0, 90, 70, 0, [160, 165, 170]); } }
+      else bx(0, Lg, 0, 90, 60, 0);
+    } else {
+      bx(0, Lg, 0, 50, 40, 0);
+      const k = Math.max(1, Math.round(Lg / 1500)); for (let i = 0; i <= k; i++) { const t = Math.min(Lg - 20, Math.max(0, (Lg - 40) * i / k)); bx(t, t + 40, 50, H - 90, 40, 0); }
+      if (cfg.inf === 'barreaux') for (let t = pas / 2; t < Lg - 20; t += pas) bx(t, t + 20, 50, H - 90, 20, 0);
+      else if (cfg.inf === 'cable') for (let hh = 150; hh < H - 60; hh += 110) bx(0, Lg, hh, 6, 6, 0, [150, 155, 160]);
+      else for (let i = 1; i <= 3; i++) bx(0, Lg, 50 + (H - 140) * i / 4, 30, 30, 0);
+    }
+  });
+  if (cfg.form !== 'rampant') { const xs = segs.flatMap(s => [s[0], s[2]]), zs = segs.flatMap(s => [s[1], s[3]]); add([Math.min(...xs) - 120, 0, Math.min(...zs) - 120], [Math.max(...xs) - Math.min(...xs) + 240, 0, 0], [0, 140, 0], [0, 0, Math.max(...zs) - Math.min(...zs) + 320], [205, 205, 200], 1, 's'); }
+  const ext = Math.hypot(W + (cfg.form === 'U' ? 0 : 0), H + (cfg.form === 'rampant' ? W * tA : 0), cfg.form === 'droit' || cfg.form === 'rampant' ? 0 : ret), cx0 = W / 2, cy0 = -(H + (cfg.form === 'rampant' ? W * tA : 0)) / 2, cz0 = cfg.form === 'droit' || cfg.form === 'rampant' ? 0 : -ret / 2;
+  const d = dlg({ title: 'Perspective — garde-corps ' + cfg.form.toUpperCase() + ' · ' + (cfg.inf === 'verre' ? (cfg.fix === 'sabot' ? 'verre avec sabots' : 'verre sans sabot (profilé U)') : cfg.inf) + ' · ' + W + ' × ' + H, width: 760, body: '<canvas id="gcv" width="720" height="500" style="width:720px;height:500px;max-width:100%;background:linear-gradient(#f4f7fb,#d3dbe6);border:1px solid #bbb;cursor:grab"></canvas><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="win-btn" data-v="0,8">Face</button><button class="win-btn" data-v="90,8">Côté</button><button class="win-btn" data-v="30,18">Perspective</button><button class="win-btn" data-v="30,85">Dessus (plan)</button><button class="win-btn" id="gca">⟳ Rotation</button><span style="flex:1;font-size:11px;color:#555;align-self:center">Glisser = tourner · molette = zoom</span></div>', buttons: [{ label: 'Fermer' }] });
+  const cv = d.el.querySelector('#gcv'), ctx = cv.getContext('2d'); let yaw = 30, pitch = 18, zoom = 1, auto = null;
+  const draw = () => {
+    ctx.clearRect(0, 0, 720, 500); const ya = yaw * Math.PI / 180, pa = pitch * Math.PI / 180, cy = Math.cos(ya), sy = Math.sin(ya), cp = Math.cos(pa), sp = Math.sin(pa), sc = (400 / ext) * zoom, F = 12000;
+    const T = p => { const X = p[0] - cx0, Y = p[1] - cy0, Z = p[2] - cz0; const x1 = X * cy + Z * sy, z1 = -X * sy + Z * cy, y2 = Y * cp - z1 * sp, z2 = Y * sp + z1 * cp, k = F / (F + z2); return [360 + x1 * sc * k, 250 + y2 * sc * k, z2]; };
+    const faces = [];
+    boxes.forEach(b => { const c = [];
+      for (let i = 0; i < 2; i++)for (let j = 0; j < 2; j++)for (let k = 0; k < 2; k++)c.push([b.o[0] + i * b.u[0] + j * b.v[0] + k * b.w[0], b.o[1] + i * b.u[1] + j * b.v[1] + k * b.w[1], b.o[2] + i * b.u[2] + j * b.v[2] + k * b.w[2]]);
+      const ctr = [0, 1, 2].map(a => (b.o[a] + (b.u[a] + b.v[a] + b.w[a]) / 2)), id = (i, j, k) => i * 4 + j * 2 + k;
+      const F6 = [[id(0, 0, 0), id(0, 1, 0), id(0, 1, 1), id(0, 0, 1)], [id(1, 0, 0), id(1, 1, 0), id(1, 1, 1), id(1, 0, 1)], [id(0, 0, 0), id(1, 0, 0), id(1, 0, 1), id(0, 0, 1)], [id(0, 1, 0), id(1, 1, 0), id(1, 1, 1), id(0, 1, 1)], [id(0, 0, 0), id(1, 0, 0), id(1, 1, 0), id(0, 1, 0)], [id(0, 0, 1), id(1, 0, 1), id(1, 1, 1), id(0, 1, 1)]];
+      F6.forEach(ix => { const P3 = ix.map(i => c[i]), e1 = [P3[1][0] - P3[0][0], P3[1][1] - P3[0][1], P3[1][2] - P3[0][2]], e2 = [P3[3][0] - P3[0][0], P3[3][1] - P3[0][1], P3[3][2] - P3[0][2]];
+        let n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]; const fc = [0, 1, 2].map(a => (P3[0][a] + P3[2][a]) / 2); if (n[0] * (fc[0] - ctr[0]) + n[1] * (fc[1] - ctr[1]) + n[2] * (fc[2] - ctr[2]) < 0) n = n.map(q => -q);
+        const m = Math.hypot(...n) || 1; n = n.map(q => q / m); const n1x = n[0] * cy + n[2] * sy, n1z = -n[0] * sy + n[2] * cy, n2y = n[1] * cp - n1z * sp, n2z = n[1] * sp + n1z * cp; if (n2z > .001 && b.kind !== 'g') return;
+        const lum = Math.max(.35, Math.min(1.15, .62 + .28 * (-n1x * .4 - n2y * .6 - n2z * .5))), pts = P3.map(T); faces.push({ pts, z: pts.reduce((s, p) => s + p[2], 0) / 4, col: b.col, a: b.a, lum, kind: b.kind }); }); });
+    faces.sort((p, q) => q.z - p.z);
+    faces.forEach(f => { ctx.beginPath(); f.pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); const r = Math.min(255, f.col[0] * f.lum | 0), g = Math.min(255, f.col[1] * f.lum | 0), b = Math.min(255, f.col[2] * f.lum | 0); ctx.fillStyle = f.a < 1 ? `rgba(${r},${g},${b},${f.a})` : `rgb(${r},${g},${b})`; ctx.fill(); ctx.strokeStyle = f.a < 1 ? 'rgba(255,255,255,.4)' : `rgba(${r * .8 | 0},${g * .8 | 0},${b * .8 | 0},.55)`; ctx.lineWidth = .6; ctx.stroke(); });
+  };
+  cv.onmousedown = e => { clearInterval(auto); auto = null; let lx = e.clientX, ly = e.clientY; cv.style.cursor = 'grabbing'; const mv = ev => { yaw -= (ev.clientX - lx) * .6; pitch = Math.max(-85, Math.min(85, pitch + (ev.clientY - ly) * .4)); lx = ev.clientX; ly = ev.clientY; draw(); }, up = () => { window.removeEventListener('mousemove', mv); window.removeEventListener('mouseup', up); cv.style.cursor = 'grab'; }; window.addEventListener('mousemove', mv); window.addEventListener('mouseup', up); };
+  cv.onwheel = e => { e.preventDefault(); zoom = Math.max(.4, Math.min(3, zoom * (e.deltaY < 0 ? 1.1 : .9))); draw(); };
+  d.el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { clearInterval(auto); auto = null; const [a, p] = b.dataset.v.split(',').map(Number); yaw = a; pitch = p; draw(); });
+  d.el.querySelector('#gca').onclick = () => { if (auto) { clearInterval(auto); auto = null; return; } auto = setInterval(() => { if (!d.el.isConnected) return clearInterval(auto); yaw += 1.6; draw(); }, 30); };
+  draw();
+}
+
 /* =====================================================================
    LOGICAL — 04a : ÉTAT, PROJETS, UNDO/REDO, PERSISTANCE
    ===================================================================== */
@@ -1714,22 +1879,31 @@ const getProject = () => STATE.projects[STATE.cur] || STATE.projects[0];
 const getComp = () => { const p = getProject(); if (!p) return null; let c = p.components.find(x => x.id === UI.selComp); if (!c) c = p.components[0] || null; if (c) UI.selComp = c.id; return c; };
 
 /* ---- persistance ---- */
+/* IndexedDB : stockage de secours (quota bien plus grand que localStorage, partagé entre fichiers file://) */
+const IDB = { open: () => new Promise((ok, ko) => { try { const r = indexedDB.open('LOGICAL_DB', 1); r.onupgradeneeded = () => r.result.createObjectStore('s'); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); } catch (e) { ko(e); } }),
+  put: (k, v) => IDB.open().then(db => new Promise((ok, ko) => { const t = db.transaction('s', 'readwrite'); t.objectStore('s').put(v, k); t.oncomplete = () => ok(); t.onerror = () => ko(t.error); })),
+  get: k => IDB.open().then(db => new Promise((ok, ko) => { const q = db.transaction('s').objectStore('s').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => ko(q.error); })) };
 function saveState(force) {
-  try { localStorage.setItem(APP.key, JSON.stringify({ STATE, DB, OPT })); UI.dirty = false; setMsg('Enregistré ' + new Date().toLocaleTimeString('fr-FR')); }
-  catch (e) { setMsg('⚠ Enregistrement local impossible : ' + e.message); }
+  let json; try { json = JSON.stringify({ STATE, DB, OPT, ts: Date.now() }); } catch (e) { return setMsg('⚠ Enregistrement impossible : ' + e.message); }
+  let okLS = true; try { localStorage.setItem(APP.key, json); } catch (e) { okLS = false; }
+  IDB.put(APP.key, json).then(() => { UI.dirty = false; setMsg('Enregistré ' + new Date().toLocaleTimeString('fr-FR') + (okLS ? '' : ' (stockage de secours)')); }).catch(e => { if (okLS) { UI.dirty = false; setMsg('Enregistré ' + new Date().toLocaleTimeString('fr-FR')); } else setMsg('⚠ Enregistrement local impossible : ' + e.message + ' — utilisez Fichier ▸ Exporter'); });
 }
-function loadState() {
+/* au démarrage : si la copie IndexedDB est plus récente que localStorage, on la charge */
+function idbRestore() { IDB.get(APP.key).then(raw => { if (!raw) return; let ls = 0; try { ls = (JSON.parse(localStorage.getItem(APP.key) || '{}').ts) || 0; } catch (e) { } let ts = 0; try { ts = JSON.parse(raw).ts || 0; } catch (e) { } if (ts > ls && loadState(raw)) { refreshAll(); if (typeof buildPalette === 'function') buildPalette(); setMsg('Données restaurées depuis le stockage de secours'); } }).catch(() => { }); }
+function loadState(rawIn) {
   try {
-    const raw = localStorage.getItem(APP.key); if (!raw) return false;
+    const raw = rawIn || localStorage.getItem(APP.key); if (!raw) return false;
     const o = JSON.parse(raw); if (!o || !o.STATE || !o.STATE.projects || !o.STATE.projects.length) return false;
     STATE = o.STATE; DB = Object.assign(defaultDB(), o.DB || {}); OPT = Object.assign(clone(OPT0), o.OPT || {}); OPT.company = Object.assign({}, OPT0.company, (o.OPT || {}).company);
     if (OPT.perSheet === 3) OPT.perSheet = 2;
     if (!o.STATE.mig45) { o.STATE.projects.forEach(p => p.components.forEach(c => c.cutMode = '45')); STATE.mig45 = 1; }
     const D0 = defaultDB(); ['suppliers', 'labourRules', 'msgCategories'].forEach(k => { if (!DB[k]) DB[k] = D0[k]; });
+    D0.colors.forEach(x => { if (!DB.colors.find(y => y.code === x.code)) DB.colors.push(x); });
     D0.suppliers.forEach(x => { const e = DB.suppliers.find(y => y.code === x.code); if (!e) DB.suppliers.push(x); else if (x.gamme && !e.gamme) e.gamme = x.gamme; });
     D0.profiles.filter(x => x.kind === 'Tube').forEach(t => { if (!DB.profiles.find(x => x.code === t.code)) DB.profiles.push(t); });
     if (!DB.specials) DB.specials = D0.specials;
     ['extProps', 'extSets', 'catalogue'].forEach(k => { if (!DB[k]) DB[k] = JSON.parse(JSON.stringify(D0[k] || [])); });
+    if (!DB.gammeCustom) DB.gammeCustom = {}; if (typeof applyGammeCustom === 'function') applyGammeCustom();
     D0.profiles.filter(x => ['Bardage', 'Couvre-joint', 'Montant', 'Dormant', 'Ouvrant', 'Ouvrant porte'].includes(x.kind)).forEach(t => { if (!DB.profiles.find(x => x.code === t.code)) DB.profiles.push(t); });
     (D0.hardwareItems || []).forEach(t => { if (DB.hardwareItems && !DB.hardwareItems.find(x => x.code === t.code)) DB.hardwareItems.push(t); });
     D0.glasses.forEach(t => { if (!DB.glasses.find(x => x.code === t.code)) DB.glasses.push(t); });
@@ -2008,10 +2182,26 @@ function propRows() {
     if (isDoor(n.opening)) R('Serrure + cylindre', 'chk', () => n.serrure !== false, v => mutate(() => n.serrure = v));
     if (n.sp && SP_FAM[n.sp]) { const d = SP_FAM[n.sp];
       R('Composant spécial', 'sel', () => n.sp, v => mutate(() => spInit(n, v)), { opts: Object.keys(SP_FAM).map(k => [k, SP_FAM[k].n]) });
-      R('Variante', 'sel', () => n.spv, v => mutate(() => n.spv = v), { opts: d.vars });
+      if (n.sp === 'gardecorps') { const gc = gcCfg(n);
+        R('Forme', 'sel', () => gc.form, v => mutate(() => { n.gcForm = v; if (['rampant', 'U', 'L'].includes(n.spv)) n.spv = 'barreaux'; }), { opts: [['droit', 'Droit'], ['rampant', 'Rampant (escalier)'], ['L', 'En L'], ['U', 'En U']] });
+        R('Remplissage', 'sel', () => gc.inf, v => mutate(() => gcSetInf(n, v)), { opts: [['verre', 'Verre'], ['barreaux', 'Barreaudé'], ['cable', 'Câbles inox'], ['lisses', 'Lisses horizontales']] });
+        if (gc.inf === 'verre') R('Fixation du verre', 'sel', () => gc.fix, v => mutate(() => gcSetFix(n, v)), { opts: [['sabot', 'Avec sabots'], ['sans', 'Sans sabot (profilé U)']] });
+        if (gc.form === 'L' || gc.form === 'U') R('Retour (mm)', 'num', () => gc.ret, v => mutate(() => { n.gcRet = Math.max(200, +v || 1000); }));
+        if (gc.form === 'rampant') R('Pente (°)', 'num', () => gc.ang, v => mutate(() => { n.gcAng = Math.max(10, Math.min(45, +v || 30)); }));
+        R('Perspective 3D', 'btn', () => '🧊 Ouvrir la perspective (souris)', () => gcView(getComp(), n)); }
+      else R('Variante', 'sel', () => n.spv, v => mutate(() => n.spv = v), { opts: d.vars });
       if (d.widths[0]) R(n.sp === 'bardage' ? 'Largeur de lame (mm)' : n.sp === 'murrideau' ? 'Trame (mm)' : 'Pas / largeur (mm)', 'sel', () => String(n.spw), v => mutate(() => n.spw = +v), { opts: d.widths.map(x => [String(x), String(x)]) });
       if (n.sp === 'bardage') R('Sens des lames', 'sel', () => n.spo || 'H', v => mutate(() => n.spo = v), { opts: [['H', 'Horizontal'], ['V', 'Vertical']] }); }
     if (isDoor(n.opening)) R('Barre anti-panique (barre rouge)', 'chk', () => !!n.antipanic, v => mutate(() => n.antipanic = v));
+    if (!isFixedLike(n.opening) && !isSliding(n.opening) && n.opening !== 'Basculant') {
+      const hh = () => { const c = getComp(), cr = c && layoutComp(c).cells.find(q => q.node === n); return cr ? cr.y1 - cr.y0 : 1500; };
+      R('Paumelles : afficher', 'chk', () => !n.noHinge, v => mutate(() => { n.noHinge = !v; }));
+      R('Paumelles : positionner au clic', 'btn', () => '📍 Cliquer sur le dessin', () => { UI.place = { k: 'hinge', uid: n.uid }; toast('Cliquez sur le dessin pour ajouter / retirer une paumelle (Échap = fin)'); });
+      if (n.hingePos) R('Paumelles : retour automatique', 'btn', () => '↺ Positions automatiques', () => mutate(() => { n.hingePos = null; n.hinges = undefined; }));
+      R('Paumelles : nombre', 'num', () => hingeN(n, n.opening, hh()), v => mutate(() => { n.hinges = Math.max(0, Math.min(8, Math.round(+v) || 0)); }));
+    }
+    if (isDbl(n.opening)) R('Poignée sur le vantail', 'sel', () => n.dbHandle === 'G' ? 'Gauche' : 'Droit', v => mutate(() => { n.dbHandle = v === 'Gauche' ? 'G' : 'D'; }), ['Gauche', 'Droit']);
+    if (!isFixedLike(n.opening)) R('Poignée : positionner au clic', 'btn', () => '📍 Cliquer sur le dessin', () => { UI.place = { k: 'handle', uid: n.uid }; toast('Cliquez à la hauteur voulue de la poignée sur la section'); });
     if (!isFixedLike(n.opening)) R('Poignée (afficher / chiffrer)', 'chk', () => !n.noHandle, v => mutate(() => { n.noHandle = !v; }));
     R('Hauteur de poignée (mm du bas, 0 = auto)', 'num', () => n.handleH || 0, v => mutate(() => n.handleH = Math.max(0, num(v)))); R('Couleur poignée', 'sel', () => n.handleColor, v => mutate(() => n.handleColor = v), { opts: ['Blanc', 'Noir', 'Inox', 'Bronze', 'Argent'] });
     return { rows, target: 'Section ' + n.id, help: ['Section ' + n.id, 'Ouverture, vitrage, fixation et accessoires de cette section. Double-clic dans le dessin pour changer l\'ouverture.'] };
@@ -2057,6 +2247,9 @@ function propRows() {
         } else { const C = gamCalc(c); R('Calcul', 'ro', () => C ? 'Somme de ' + C.panels + ' fiches par panneau (estimation)' : 'générique (aucune fiche pour cette structure)'); if (C) R('Vente HT fiches (unitaire)', 'ro', () => fmt(C.sale, 0) + ' ' + curOf(getProject()).code); }
       } }
     R('Système', 'sel', () => c.system, v => mutate(() => { const s = DB.systems.find(x => x.code === v); c.system = v; c.supplier = s.supplier || c.supplier; c.hwSystem = s.hw; c.frameProfile = s.frame; c.sashProfile = s.sash; c.mullionProfile = s.mullion; }), { opts: DB.systems.filter(s => (s.supplier || 'RA') === (c.supplier || 'RA')).map(s => [s.code, s.code + ' — ' + s.name]) });
+    R('Galandage suspendu', 'sel', () => c.gal || 0, v => mutate(() => { c.gal = +v || 0; if (c.gal) c.galSide = c.galSide || 'R'; }), { opts: [[0, 'Non'], [1, '1 vantail'], [2, '2 vantaux']] });
+    if (c.gal === 1) R('Côté de la poche', 'sel', () => c.galSide || 'R', v => mutate(() => { c.galSide = v; }), { opts: [['R', 'Droite'], ['L', 'Gauche']] });
+    R('Nouvelle couleur', 'btn', () => '＋ Ajouter une couleur', () => addColorDlg(c));
     R('Couleur', 'sel', () => c.color, v => mutate(() => c.color = v), { opts: DB.colors.map(x => [x.code, x.code + ' — ' + x.name]) });
     R('Profilé dormant', 'sel', () => c.frameProfile, v => mutate(() => c.frameProfile = v), { opts: DB.profiles.filter(x => x.kind === 'Dormant').map(x => [x.code, x.code + ' — ' + x.desc]) });
     R('Profilé ouvrant', 'sel', () => c.sashProfile, v => mutate(() => c.sashProfile = v), { opts: DB.profiles.filter(x => x.kind.startsWith('Ouvrant')).map(x => [x.code, x.code + ' — ' + x.desc]) });
@@ -2222,6 +2415,8 @@ const IC = {
   let a = ''; for (let i = 0; i < n; i++) { const cx = 3 + 18 * (i + .5) / n, w = Math.min(3, 7 / n + 1); a += i % 2 ? `M${cx + w} 12H${cx - w}M${cx - w + 1.4} 10.6L${cx - w} 12l1.4 1.4` : `M${cx - w} 12H${cx + w}M${cx + w - 1.4} 10.6L${cx + w} 12l-1.4 1.4`; }
   IC['sl' + n] = SV(FR + `<path d="${d}"/><path d="${a}" stroke="#0055ff"/>`);
 });
+IC.gal1 = SV('<path d="M3 4H21M3 20H21" /><path d="M3 4V20" /><rect x="12" y="4" width="9" height="16" fill="#ddd" stroke="#888" stroke-dasharray="2 1.5"/><path d="M5 5h8v14H5z" stroke="#555"/><path d="M6 12H11M9.6 10.6L11 12l-1.4 1.4" stroke="#0055ff"/>');
+IC.gal2 = SV('<path d="M7 4H17M7 20H17"/><rect x="2" y="4" width="5" height="16" fill="#ddd" stroke="#888" stroke-dasharray="2 1.5"/><rect x="17" y="4" width="5" height="16" fill="#ddd" stroke="#888" stroke-dasharray="2 1.5"/><path d="M7 5h5v14H7zM12 5h5v14h-5z" stroke="#555"/><path d="M8 12H4.5M5.9 10.6L4.5 12l1.4 1.4M16 12h3.5M18.1 10.6L19.5 12l-1.4 1.4" stroke="#0055ff"/>');
 IC.jal = SV(FR + '<path d="M4 6h16M4 9h16M4 12h16M4 15h16M4 18h16" stroke="#0aa"/>');
 IC.per = SV(FR + '<path d="M5 5.5l14 1.6M5 9l14 1.6M5 12.5l14 1.6M5 16l14 1.6" stroke="#555" stroke-width="1.8"/>');
 Object.assign(IC, {
@@ -2230,13 +2425,13 @@ Object.assign(IC, {
   spVR: SV('<rect x="3" y="3" width="18" height="4"/><path d="M5 7V21M19 7V21M5 10H19M5 13H19M5 16H19M5 19H19"/>'), spRM: SV('<rect x="3" y="3" width="18" height="4" fill="#cbd5e1"/><path d="M5 7V21M19 7V21M5 10H19M5 13H19M5 16H19M5 19H19"/><path d="M8 11.5H10M13 11.5H15M8 14.5H10M13 14.5H15" stroke="#555"/>'),
   spMR: SV(FR + '<path d="M9 3V21M15 3V21M3 9H21M3 15H21" stroke-width="2"/>'), spGal: SV('<rect x="2" y="3" width="20" height="18" fill="#e5e0d6"/><rect x="9" y="5" width="6" height="14" fill="#bfeef5"/><path d="M4 12H8" stroke="#0055ff"/>'),
   spGCr: SV('<path d="M3 20L21 8M3 15L21 3M5 20V14M10 20V11M15 20V7M20 20V4"/>'), spGCu: SV('<path d="M4 5V19H20V5M7 5V16H17V5" />') });
-const OPI = {'Jalousie': 'jal', 'Persienne': 'per',  'Fixe': 'fixe', 'Battant Gauche': 'batG', 'Battant Droit': 'batD', 'Soufflet': 'souf', 'Oscillo-battant': 'osc', 'Double Battant': 'dbl', 'Coulissant Gauche': 'couG', 'Coulissant Droit': 'couD', 'Basculant': 'bas', 'Projection': 'proj', 'Porte Gauche': 'porG', 'Porte Droite': 'porD' };
+const OPI = {'Jalousie': 'jal', 'Persienne': 'per',  'Fixe': 'fixe', 'Battant Gauche': 'batG', 'Battant Droit': 'batD', 'Soufflet': 'souf', 'Oscillo-battant': 'osc', 'Double Battant': 'dbl', 'Coulissant Gauche': 'couG', 'Coulissant Droit': 'couD', 'Basculant': 'bas', 'Projection': 'proj', 'Porte Gauche': 'porG', 'Porte Droite': 'porD', 'Porte Double': 'dbl' };
 const PAL = [
   { t: 'Cadre', open: true, items: [{ k: 'shape', v: '', ic: 'crSq', tip: 'Cadre rectangulaire' }, { k: 'shape', v: 'arch', ic: 'crArch', tip: 'Cadre arch' }, { k: 'shape', v: 'round', ic: 'crCirc', tip: 'Cadre round' }, { k: 'shape', v: 'tri', ic: 'crTri', tip: 'Cadre tri' }, { k: 'shape', v: 'trap', ic: 'crTrap', tip: 'Cadre trap' }, { k: 'shape', v: 'pent', ic: 'crPent', tip: 'Cadre pent' }] },
   { t: 'Divisions', open: true, items: [{ k: 'swap', ic: 'swp', tip: 'Inverser les positions (gauche↔droite, haut↔bas) de la division de la section choisie' }, { k: 'sp', v: 'V', ic: 'd2v', tip: 'Diviser en 2 colonnes' }, { k: 'sp', v: 'H', ic: 'd2h', tip: 'Diviser en 2 lignes' }, { k: 'sp', v: 'C3', ic: 'd3v', tip: '3 colonnes' }, { k: 'sp', v: 'R3', ic: 'd3h', tip: '3 lignes' }, { k: 'sp', v: 'C4', ic: 'd4v', tip: '4 colonnes' }, { k: 'sp', v: 'G22', ic: 'dgr', tip: 'Grille 2 × 2' }, { k: 'sp', v: 'CN', ic: 'dN', tip: 'N colonnes…' }, { k: 'sp', v: 'RN', ic: 'dRN', tip: 'N lignes…' }, { k: 'sp', v: 'ALLEGE', ic: 'alleg', tip: 'Allège basse (panneau)' }, { k: 'sp', v: 'MF', ic: 'fact', tip: 'Montant factice' }, { k: 'sp', v: 'TF', ic: 'factH', tip: 'Traverse factice (intermédiaire)' }, { k: 'del', ic: 'delD', tip: 'Supprimer la division' }] },
   { t: 'Châssis', open: true, items: ['Fixe', 'Battant Gauche', 'Battant Droit', 'Soufflet', 'Oscillo-battant', 'Double Battant', 'Coulissant Gauche', 'Coulissant Droit', 'Basculant', 'Projection', 'Jalousie', 'Persienne'].map(o => ({ k: 'op', v: o, ic: OPI[o], tip: o })) },
-  { t: 'Coulissants', open: true, items: [2, 3, 4, 6, 8].map(n => ({ k: 'sl', v: n, ic: 'sl' + n, tip: 'Châssis coulissant ' + n + ' vantaux' })) },
-  { t: 'Châssis de porte', open: true, items: [{ k: 'op', v: 'Porte Gauche', ic: 'porG', tip: 'Porte — gauche' }, { k: 'op', v: 'Porte Droite', ic: 'porD', tip: 'Porte — droite' }, { k: 'mi', v: 'seuil', ic: 'seuil', tip: 'Seuil de porte (on/off)' }, { k: 'mi', v: 'serrure', ic: 'por2', tip: 'Serrure + cylindre (on/off)' }] },
+  { t: 'Coulissants', open: true, items: [2, 3, 4, 6, 8].map(n => ({ k: 'sl', v: n, ic: 'sl' + n, tip: 'Châssis coulissant ' + n + ' vantaux' })).concat([{ k: 'gal', v: 1, ic: 'gal1', tip: 'Galandage suspendu 1 vantail (poche dans le mur)' }, { k: 'gal', v: 2, ic: 'gal2', tip: 'Galandage suspendu 2 vantaux (poches des 2 côtés)' }]) },
+  { t: 'Châssis de porte', open: true, items: [{ k: 'op', v: 'Porte Gauche', ic: 'porG', tip: 'Porte — gauche' }, { k: 'op', v: 'Porte Droite', ic: 'porD', tip: 'Porte — droite' }, { k: 'op', v: 'Porte Double', ic: 'dbl', tip: 'Porte 2 vantaux' }, { k: 'mi', v: 'seuil', ic: 'seuil', tip: 'Seuil de porte (on/off)' }, { k: 'mi', v: 'serrure', ic: 'por2', tip: 'Serrure + cylindre (on/off)' }] },
   { t: 'Composants spéciaux', open: true, items: [{ k: 'spc', v: 'bardage', ic: 'spBard', tip: 'Bardage horizontal / vertical (90 / 100 / 120 mm)' }, { k: 'spc', v: 'gardecorps', ic: 'spGC', tip: 'Garde-corps (verre sur sabots, barreaudé, câbles, rampant, U, L)' }, { k: 'spc', v: 'brisesoleil', ic: 'spBS', tip: "Brise-soleil lames aile d'avion + cadre" }, { k: 'spc', v: 'voletroulant', ic: 'spVR', tip: 'Volet roulant (coffre, coulisses, tablier)' }, { k: 'spc', v: 'rideaumetal', ic: 'spRM', tip: 'Rideau métallique' }, { k: 'spc', v: 'murrideau', ic: 'spMR', tip: 'Mur rideau' }, { k: 'spc', v: 'galandage', ic: 'spGal', tip: 'Galandage (porte coulissante dans cloison)' }, { k: 'spc', v: 'portail', ic: 'spGC', tip: 'Portail / portillon plein' }, { k: 'spc', v: 'vaetvient', ic: 'spGal', tip: 'Porte va-et-vient' }, { k: 'spc', v: 'repliable', ic: 'spBard', tip: 'Porte repliable (accordéon)' }, { k: 'spc', v: 'voletbattant', ic: 'spBard', tip: 'Volet battant de fenêtre' }, { k: 'spc', v: 'persfixe', ic: 'spBS', tip: 'Persienne fixe' }, { k: 'spc', v: '', ic: 'cNo', tip: 'Retirer le composant spécial' }] },
   { t: 'Vitrages', open: true, items: [] },
   { t: 'Croisillons', open: false, items: [{ k: 'cr', v: [0, 1], ic: 'cV1', tip: '1 croisillon vertical' }, { k: 'cr', v: [1, 0], ic: 'cH1', tip: '1 croisillon horizontal' }, { k: 'cr', v: [0, 2], ic: 'cV2', tip: '2 croisillons verticaux' }, { k: 'cr', v: [2, 0], ic: 'cH2', tip: '2 croisillons horizontaux' }, { k: 'cr', v: [2, 2], ic: 'cGr', tip: 'Quadrillage' }, { k: 'cr', v: [0, 0], ic: 'cNo', tip: 'Sans croisillon' }] },
@@ -2283,6 +2478,7 @@ function palAct(it) {
   if (!UI.sel) { const l = leaves(c); if (l.length === 1) UI.sel = l[0].uid; else return toast('Sélectionnez une section dans le dessin'); }
   const f = findNode(c, UI.sel); if (!f || f.node.t !== 'c') return; const n = f.node;
   if (it.k === 'op') return mutate(() => { n.opening = it.v; n.handle = handleFor(it.v); if (isDoor(it.v) && n.glass === 'G020') n.glass = 'G024'; if (isDoor(it.v) && cellTouchesB(c, n)) setLeafEdge(c, n, 'B', 'seuil'); if (it.v === 'Persienne') { const pn = DB.glasses.find(g => g.type === 'Panneaux'); if (pn) n.glass = pn.code; } }, it.v);
+  if (it.k === 'gal') return mutate(() => { if (it.v === 2) { if (!applySliding(c, UI.sel, 2)) return toast('Section trop petite'); } else { const n = UI.sel && findNode(c, UI.sel); const lf = n ? n.node : leaves(c)[0]; if (lf && lf.t === 'c') { lf.opening = 'Coulissant Droit'; lf.handle = handleFor('Coulissant Droit'); if ((sysOf(c).type || 'battant') !== 'coulissant') Object.assign(c, { system: 'AL RAW SLI', hwSystem: 'Ra Coulissant', frameProfile: 'RA360', sashProfile: 'RA357', mullionProfile: 'RA339' }); } } c.gal = it.v; c.galSide = c.galSide || 'R'; relabel(c); }, 'Galandage suspendu ' + it.v + ' vantail(x)');
   if (it.k === 'sl') return mutate(() => { if (!applySliding(c, UI.sel, it.v)) toast('Section trop petite pour ' + it.v + ' vantaux (min ' + (TP('MIN_SECTION') || 240) + ' mm)'); }, 'Coulissant ' + it.v + ' vantaux');
   if (it.k === 'swap') return mutate(() => { if (!swapKids(c, UI.sel || (leaves(c)[0] || {}).uid)) toast('Sélectionnez une section d\'une division'); }, 'Positions inversées');
   if (it.k === 'shape') return mutate(() => { const c = getComp(); c.shape = it.v; c.sh = 0; }, 'Forme du cadre');
@@ -2374,6 +2570,13 @@ function bindCanvas() {
   cv.addEventListener('mousedown', e => {
     if (e.button === 2) return; const c = getComp(); if (!c) return; const p = cvPos(e), h = hitAt(p.x, p.y);
     if (e.button === 1) { e.preventDefault(); CV.drag = { type: 'pan', start: p, px: UI.panX, py: UI.panY }; return; }
+    if (UI.place) {   // positionnement au clic : poignée (hauteur) ou paumelles (ajout / retrait)
+      const pl = UI.place, fn = findNode(c, pl.uid), hc = h && h.type === 'cell' && h.uid === pl.uid ? h : null;
+      if (!fn) { UI.place = null; return; } if (!hc) { toast('Cliquez à l\'intérieur de la section sélectionnée (Échap pour annuler)'); return; }
+      const n = fn.node, fx = (p.x - hc.x) / hc.w, fy = (p.y - hc.y) / hc.h, cr = CV.L.cells.find(q => q.node === n), hmm = cr ? cr.y1 - cr.y0 : c.height;
+      if (pl.k === 'handle') { mutate(() => { n.handleH = Math.max(100, Math.round((1 - Math.min(.95, Math.max(.05, fy))) * hmm)); n.noHandle = false; }, 'Poignée positionnée à ' + n.handleH + ' mm du bas'); UI.place = null; cv.style.cursor = ''; return; }
+      const hor = n.opening === 'Soufflet' || n.opening === 'Projection', f = Math.min(.97, Math.max(.03, hor ? fx : fy)); mutate(() => { const a = (n.hingePos || []).slice(), k = a.findIndex(q => Math.abs(q - f) < .05); if (k >= 0) a.splice(k, 1); else if (a.length < 8) a.push(f); a.sort((x, y) => x - y); n.hingePos = a.length ? a : null; n.hinges = a.length || 0; }, 'Paumelles : ' + (n.hingePos ? n.hingePos.length : 0) + ' (clic = ajouter / retirer, Échap = fin)'); return;
+    }
     if (UI.tool === 'pan') { CV.drag = { type: 'pan', start: p, px: UI.panX, py: UI.panY }; return; }
     if (h && (h.part || (h.type === 'cell' && CV.asm)) && UI.selSet && UI.selSet.length > 1 && UI.selSet.includes(h.part || c.id)) { asmDragStart(h.part || c.id, p); return; }
     if (h && h.part) { const pid = h.part; UI.selSet = null; UI.selComp = pid; UI.sel = h.type === 'cell' ? h.uid : null; UI.selMull = UI.selEdge = UI.selParc = UI.selCj = null; refreshAll(); asmDragStart(pid, p); return; }
@@ -2622,6 +2825,7 @@ function bindStatic() {
   window.addEventListener('resize', () => renderView());
   window.addEventListener('keydown', e => {
     const tag = (e.target.tagName || '').toLowerCase(), typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+    if (e.key === 'Escape' && UI.place) { UI.place = null; toast('Positionnement terminé'); }
     if (e.key === 'Escape' && UI.selSet) { UI.selSet = null; renderConstruction(); }
     if (e.ctrlKey && e.key.toLowerCase() === 'a' && !typing && UI.view === 'construction' && CV.asm) { e.preventDefault(); UI.selSet = asmGroup(getComp()).map(x => x.id); renderConstruction(); }
     if (e.key === 'Escape') { const dd = $('dlg-root').lastElementChild; if (dd) { dd.remove(); return; } const bs = $('backstage'); if (bs.classList.contains('open')) { bs.classList.remove('open'); return; } }
@@ -2639,12 +2843,13 @@ function bindStatic() {
 }
 function init() {
   if (!loadState()) { STATE.projects = sampleProjects(); STATE.cur = 0; }
+  setTimeout(idbRestore, 300);
   const c = getComp(); if (c) { const l = leaves(c); UI.sel = null; }
   bindStatic(); bindTree(); bindCanvas(); buildPalette(); renderRibbon();
   setView('construction'); refreshAll(); setMsg('LOGICAL ' + APP.ver + ' prêt');
 }
 
-const DESSIN_OPTS = [['showSymbols', "Symboles d'ouverture"], ['showProfCode', 'Code profil'], ['showProfDesig', 'Désignation profil'], ['showHandles', 'Poignées / verrous'], ['showLetters', 'Positions (lettres)'], ['dims', 'Cotes (dimensions)'], ['paneDims', 'Dimensions des vitrages'], ['showGlassName', 'Nom du vitrage'], ['hatch', 'Hachures du verre'], ['showCj', 'Couvre-joint'], ['gridOn', 'Grille']];
+const DESSIN_OPTS = [['showSymbols', "Symboles d'ouverture"], ['showProfCode', 'Code profil'], ['showProfDesig', 'Désignation profil'], ['showHandles', 'Poignées / verrous'], ['showHinges', 'Paumelles / charnières'], ['showLetters', 'Positions (lettres)'], ['dims', 'Cotes (dimensions)'], ['paneDims', 'Dimensions des vitrages'], ['showGlassName', 'Nom du vitrage'], ['hatch', 'Hachures du verre'], ['showCj', 'Couvre-joint'], ['gridOn', 'Grille']];
 function dessinPanel(btn) {
   document.querySelectorAll('.dessin-pop').forEach(x => x.remove());
   const r = btn.getBoundingClientRect(), el = document.createElement('div'); el.className = 'dessin-pop';
@@ -2710,7 +2915,7 @@ function drawAsm(cv, ctx, c, g, r, dpr) {
   g.forEach(m => { const q = pos[m.id], isA = m.id === c.id;
     const out = drawComp(cv, m, { scale: s, ox: X(q.gx, m.width), oy: oy + q.top * s, mirror: UI.mirror, dims: false, sel: isA ? UI.sel : null, selMull: isA ? UI.selMull : null, selEdge: isA ? UI.selEdge : null, selParc: isA ? UI.selParc : null, hover: isA ? UI.hover : null, dpr, bg: null, detail: OPT.detail });
     if (isA) { act = out; act.aox = X(q.gx, m.width); act.aoy = oy + q.top * s; } out.hits.forEach(h => { if (!isA) h.part = m.id; hits.push(h); }); });
-  { const lay2 = { pos, GW, GH }; g.forEach(m => { if (!m.asm || m.asm.link !== 'tube') return; const ct = asmContact(m, g, lay2); if (!ct || ct.rect.w <= 0 && ct.rect.h <= 0) return; const rc = ct.rect, x0 = X(rc.gx, rc.w), y0 = oy + rc.top * s; ctx.save(); ctx.fillStyle = '#6b7280'; ctx.strokeStyle = '#111'; ctx.lineWidth = 1; ctx.fillRect(x0, y0, rc.w * s, rc.h * s); ctx.strokeRect(x0, y0, rc.w * s, rc.h * s); ctx.restore(); }); }
+  { const lay2 = { pos, GW, GH }; g.forEach(m => { if (!m.asm || m.asm.link !== 'tube') return; const ct = asmContact(m, g, lay2); if (!ct || ct.rect.w <= 0 && ct.rect.h <= 0) return; const rc = ct.rect, x0 = X(rc.gx, rc.w), y0 = oy + rc.top * s; ctx.save(); ctx.fillStyle = (colorOf(m) || {}).hex || '#6b7280'; ctx.strokeStyle = '#111'; ctx.lineWidth = 1; ctx.fillRect(x0, y0, rc.w * s, rc.h * s); ctx.strokeRect(x0, y0, rc.w * s, rc.h * s); ctx.restore(); }); }
   if (UI.selSet && UI.selSet.length) g.forEach(m => { if (!UI.selSet.includes(m.id)) return; const q = pos[m.id]; ctx.save(); ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2; ctx.setLineDash([7, 4]); ctx.fillStyle = 'rgba(37,99,235,.08)'; ctx.fillRect(X(q.gx, m.width) - 4, oy + q.top * s - 4, m.width * s + 8, m.height * s + 8); ctx.strokeRect(X(q.gx, m.width) - 4, oy + q.top * s - 4, m.width * s + 8, m.height * s + 8); ctx.restore(); });
   else if (!UI.sel && !UI.selMull && !UI.selEdge && !UI.selParc && !UI.selCj) { const q = pos[c.id]; ctx.save(); ctx.strokeStyle = OPT.selColor || '#16a34a'; ctx.lineWidth = 2; ctx.setLineDash([7, 4]); ctx.strokeRect(X(q.gx, c.width) - 5, oy + q.top * s - 5, c.width * s + 10, c.height * s + 10); ctx.restore(); }
   ctx.save(); ctx.strokeStyle = '#555'; ctx.fillStyle = '#111'; ctx.lineWidth = 1; ctx.font = '13px sans-serif'; ctx.textAlign = 'center';
@@ -2794,6 +2999,7 @@ const RIBBON = {
     { t: 'Vitrages', items: [B('🪟', 'Vitrage', 'db:glasses'), [B('🦟', 'Moustiquaires', 'db:mosquitoes'), B('▭', 'Panneaux', 'db:glasses'), B('🔲', 'Grilles Ornementales', 'db:ornGrids')]] },
     { t: 'Préfabriqué', items: [[B('🦟', "Écrans d'insectes préfabriqués", 'db:mosquitoes'), B('🪟', 'Volets préfabriqués', 'db:shutters'), B('🧱', 'Composants spéciaux', 'db:specials')]] },
     { t: "Main-d'œuvre", items: [[B('👷', "Mains-d'œuvre", 'db:labour'), B('📏', 'Règles', 'db:labourRules'), B('🗓', "Plans Main-d'œuvre", 'db:labourPlans')]] },
+    { t: 'Tarifs & débits', items: [B('💲', 'Tarifs, débits & formules', 'tarifEd')] },
     { t: 'Couleur', items: [B('🎨', 'Couleurs', 'db:colors'), [B('🎨', 'Listes Couleurs', 'db:colorLists'), B('🔀', 'Couleur Combinaisons', 'db:colorCombos'), B('🧱', 'Types de matériaux', 'db:matTypes')]] },
     { t: 'Coûts', items: [B('％', 'Coûts Supplémentaires', 'db:extraTemplates'), [B('📊', 'Catégories Consommation', 'db:consumption'), B('🏷', 'Catalogue de prix', 'db:priceLists')]] },
     { t: 'Paramètres techniques', items: [[B('⚙', 'Paramètres techniques', 'db:techParams'), B('✉', 'Règles', 'db:messages'), B('📐', 'Modèles Règles', 'db:ruleModels')]] },
@@ -2934,6 +3140,10 @@ function catalogueDlg() {
     return `<div class="cat-card" data-k="${k}" data-std="${isStd ? 1 : 0}" style="border:1px solid #cdd3da;padding:6px;width:150px;cursor:pointer;text-align:center;background:#fff"><img src="${img}" style="width:130px;height:100px;object-fit:contain"><div style="font-size:11px;margin-top:3px">${esc(it.name)}</div>${isStd ? '' : `<div style="font-size:10px;color:#777">${it.w || ''}×${it.h || ''} <a href="#" data-del="${k}" style="color:#c00">supprimer</a></div>`}</div>`; };
   const d = dlg({ title: 'Catalogue des modèles — cliquez pour insérer', width: 720, body: `<div style="font-weight:600;margin-bottom:4px">Modèles de base</div><div style="display:flex;flex-wrap:wrap;gap:6px">${std.map((x, i) => card(x, i, true)).join('')}</div><div style="font-weight:600;margin:10px 0 4px">Mes modèles (liés au dessin)${mine.length ? '' : ' — vide : dessinez un châssis puis « Enregistrer le composant actuel »'}</div><div style="display:flex;flex-wrap:wrap;gap:6px">${mine.map((x, i) => card(x, i, false)).join('')}</div>`, buttons: [{ label: '💾 Enregistrer le composant actuel', fn: () => { setTimeout(catSave, 50); } }, { label: 'Fermer' }] });
   d.el.querySelectorAll('.cat-card').forEach(e => e.onclick = ev => { if (ev.target.dataset.del !== undefined) { ev.preventDefault(); ev.stopPropagation(); mutate(() => { DB.catalogue.splice(+ev.target.dataset.del, 1); }); document.querySelectorAll('.modal-backdrop').forEach(x => x.remove()); return catalogueDlg(); } document.querySelectorAll('.modal-backdrop').forEach(x => x.remove()); if (e.dataset.std === '1') addComp(std[+e.dataset.k].std); else catInsert(mine[+e.dataset.k]); });
+}
+
+function addColorDlg(c) {
+  const d = dlg({ title: 'Nouvelle couleur', width: 420, body: '<table><tr><td>Code</td><td><input class="ra-input" id="nc-c" placeholder="RAL 1234"></td></tr><tr><td>Nom</td><td><input class="ra-input" id="nc-n" placeholder="Nom de la teinte"></td></tr><tr><td>Teinte</td><td><input type="color" id="nc-h" value="#888888"></td></tr><tr><td>Foncée</td><td><input type="checkbox" id="nc-d"></td></tr><tr><td>Surcoût %</td><td><input class="ra-input" id="nc-p" type="number" value="8"></td></tr></table>', buttons: [{ label: 'Ajouter', fn: () => { const q = id => d.el.querySelector(id), code = q('#nc-c').value.trim(); if (!code) return toast('Code requis'); if (DB.colors.find(x => x.code === code)) return toast('Ce code existe déjà'); mutate(() => { DB.colors.push({ code, name: q('#nc-n').value.trim() || code, hex: q('#nc-h').value, dark: q('#nc-d').checked, pct: +q('#nc-p').value || 0 }); if (c) c.color = code; }, 'Couleur ajoutée'); } }, { label: 'Annuler' }] });
 }
 
 /* =====================================================================
@@ -3317,14 +3527,19 @@ function gamSheets(gid) { return GAMMES[gid] ? Object.keys(GAMMES[gid].sheets) :
 function gamAutoSheet(comp, gid) {
   const G = GAMMES[gid]; if (!G) return null; const has = n => G.sheets[n] ? n : null, ls = leaves(comp), ops = ls.map(l => l.opening || 'Fixe');
   const sl = ops.filter(o => /^Coulissant/.test(o)).length, nf = ops.filter(o => o === 'Fixe').length, n = ls.length;
+  if (comp.gal && has('GAL-' + comp.gal + 'V1R')) return has('GAL-' + comp.gal + 'V1R');
   if (n === 1 && ls[0].sp) { const l0 = ls[0], v = l0.spv, M = { portail: v === '1p' ? 'PORTILLON 1 BATTANT PLEIN' : 'PORTAIL 2 BATTANTS PLEIN', vaetvient: v === '2' ? 'PORTE VA ET VIENT 2 VT' : 'PORTE VA ET VIENT 1V', repliable: 'P REPLIABLE', voletbattant: v === '2' ? 'VOLET 2 BATTANTS FENETRE' : 'VOLET 1 BATTANT FENETRE', persfixe: 'VOLET PERSIENNE FIXE', brisesoleil: 'BRISE SOLEIL', galandage: v === '2' ? 'GAL-2V1R' : 'GAL-1V1R', voletroulant: v === 'motor' ? 'VR MOT 61' : 'VR MANUEL 60' }; return M[l0.sp] ? has(M[l0.sp]) : null; }
   if (sl) { const t = sl + (comp.system && /SLI|COUL/i.test(comp.system) ? 0 : 0); if (nf) return has(t + nf === 3 ? 'FCL- 3V3R' : t + nf === 4 ? 'FCL- 4V2R' : t + nf >= 6 ? 'FCL- 6V3R' : 'PFCL- 2V2R'); return has(sl === 2 ? 'CL- 2V2R' : sl === 3 ? 'CL- 3V3R' : sl === 4 ? 'CL- 4V2R' : sl <= 6 ? 'PCL- 6V3R' : 'PCL- 4V4R') || has('PCL- 2V2R'); }
   if (ops.some(o => o === 'Jalousie' || o === 'Persienne') && n === 1) return has('JALOUSIE');
   if (ops.every(o => o === 'Fixe')) return has('FIXE');
   const door = ops.some(o => /^Porte/.test(o)), act = ops.filter(o => o !== 'Fixe');
-  if (n === 1 || (act.length === 1 && n === 1)) { const o = ops[0]; if (door) return has('POF-1V'); if (o === 'Soufflet') return has('F.SOUFL'); if (o === 'Projection' || o === 'Basculant') return has('F.PROJ'); if (o === 'Oscillo-battant') return has('F.OB 1VT'); return has('F.OF 1VT'); }
+  if (n === 1 && ops[0] === 'Double Battant') return has('F.OF 2VT');
+  if (n === 1 && ops[0] === 'Porte Double') return has('POF-2V');
+  if (n === 2 && act.length === 2 && !door && ops.includes('Oscillo-battant') && has('F.OB 2VT')) return has('F.OB 2VT');
+  if (n === 1 || (act.length === 1 && n === 1)) { const o = ops[0]; if (door) return has('POF-1V'); if (o === 'Soufflet') return has('F.SOUFL'); if (o === 'Projection' || o === 'Basculant') return has('F.PROJ'); if (o === 'Oscillo-battant') return has('F.OB 1VT') || (gid === 'ser' ? has('F.SOUFL') : null); return has('F.OF 1VT') || (gid === 'ser' ? has('F.SOUFL') : null); }
   if (n === 2 && act.length === 2) return has(door ? 'POF-2V' : 'F.OF 2VT');
   if (n === 1 && ops[0] === 'Double Battant') return has('F.OF 2VT');
+  if (n === 1 && ops[0] === 'Porte Double') return has('POF-2V');
   return null;
 }
 function gamParams(comp, gid, sname) { const sh = GAMMES[gid].sheets[sname], inp = Object.assign({}, sh.in, comp.gp || {}); inp.C1 = 1; inp.C2 = comp.width; inp.C3 = comp.height; return inp; }
@@ -3348,10 +3563,14 @@ function gamCalcOne(comp, gid) {
   const c = k => { if (k in inp) { const v = inp[k]; return v == null || v === '' ? 0 : v; } if (k in memo) return memo[k]; memo[k] = 0; const s = C.src[k]; let v = 0; if (s != null) { if (typeof s === 'string' && s[0] === '=') { const f = C.fn[k]; try { v = f ? f(c, RU, RD, RO) : 0; } catch (e) { v = 0; } } else v = s; } if (typeof v === 'number' && !isFinite(v)) v = 0; return memo[k] = v; };
   const MGAR = ((DB.currencies.find(x => x.code === 'MGA') || {}).rate) || 1; /* tarifs en Ariary → monnaie de base */
   const col = colorOf(comp), sur = 1, chute = 1 + (G.chute < 1 ? 0 : G.chute) / 100, mult = G.mult;
+  const ls0 = leaves(comp)[0] || {}, aliasSoufl = gid === 'ser' && sname === 'F.SOUFL' && ls0.opening && ls0.opening !== 'Soufflet' && leaves(comp).length === 1;
   const rows = [], cuts = [], lines = []; let mat = 0, pose = 0;
   sh.rows.forEach(r => {
     let ref = r.a != null ? c('A' + r.r) : null; if (ref == null || ref === '' || ref === 0 || ref === 'F00000') return;
-    const f = r.f != null ? +c('F' + r.r) || 0 : 0, g = r.g != null ? +c('G' + r.r) || 0 : 0; if (!g && !f) return;
+    const f = r.f != null ? +c('F' + r.r) || 0 : 0; let g = r.g != null ? +c('G' + r.r) || 0 : 0;
+    if (aliasSoufl && ref === 'A5020') { ref = 'A5016'; g = hingeN(ls0, ls0.opening, comp.height); }   // MEVA : même débit que le soufflet, paumelles à la place du compas
+    if (r.hn) g = hingeN(ls0, ls0.opening, comp.height) * Math.max(1, leaves(comp).length);   // paumelles : nombre choisi sur le dessin
+    if (!g && !f) return;
     const isGlass = !r.p && (typeof ref === 'number' || /^\d{1,2}(\.0+)?$/.test(String(ref))); ref = String(ref).replace(/\.0+$/, '');
     const t = gamTar(gid, ref), desc = t ? t[0] : ref, price = t ? t[1] / MGAR : 0;
     let kind, unit, qty, cost, loss = 1;
@@ -3365,7 +3584,7 @@ function gamCalcOne(comp, gid) {
   // lignes agrégées par référence
   const agg = {}; rows.forEach(x => { const k = x.ref + '|' + x.kind + '|' + x.pose; const a = agg[k] = agg[k] || Object.assign({}, x, { qty: 0 }); a.qty += x.qty; });
   Object.values(agg).forEach(x => lines.push({ code: x.kind === 'Profilés' ? `${x.ref} - ${comp.color}` : x.ref, pcode: x.ref, desc: x.desc + (x.pose ? ' (pose)' : ''), unit: x.unit, qty: x.qty, loss: x.loss, price: x.price, group: x.kind, weight: 0, mult: (x.pose && !G.poseMult) ? 1 : mult, gam: 1 }));
-  return { gid, sname, rows, cuts, lines, mat, pose, sale: (G.poseMult ? (mat + pose) * mult : mat * mult + pose), mult };
+  return { gid, sname, note: aliasSoufl ? 'Fiche F.OF/F.OB absente chez MEVA : débit du soufflet appliqué (paumelles à la place du compas ; poignée à compléter si besoin).' : '', rows, cuts, lines, mat, pose, sale: (G.poseMult ? (mat + pose) * mult : mat * mult + pose), mult };
 }
 /* propriétés / réglages */
 const gamTarList = (gid, test) => { const G = GAMMES[gid]; return G ? Object.entries(G.tar).filter(([k, v]) => test(k, v)).map(([k, v]) => ({ k, d: v[0] })) : []; };
@@ -3417,6 +3636,95 @@ function exportDXF() {
   download(`${p.code}_${(p.name || 'projet').replace(/[^\w-]+/g, '_')}.dxf`, buildDXF(p, comps), 'application/dxf'); toast('DXF exporté (' + comps.length + ' composant(s))');
 }
 ACT.exportDXF = exportDXF; ACT.view3d = view3d; ACT.exportPDF = exportPDF;
+
+/* =====================================================================
+   LOGICAL — 04h : ÉDITEUR DE TARIFS, DÉBITS ET FORMULES (par gamme / fournisseur)
+   Les modifications sont enregistrées dans DB.gammeCustom et réappliquées à chaque démarrage.
+   ===================================================================== */
+/* MEVA (Sérénité) : fiches F.OF 1VT / F.OB 1VT / F.OB 2VT dérivées du soufflet (mêmes profilés et débits),
+   paumelles + poignée à la place du compas ; OB = + kit oscillo-battant (tringle, crémone) et traverses D9024. Modifiables dans l'éditeur. */
+function ensureMevaSheets() {
+  const G = GAMMES.ser; if (!G || !G.sheets['F.SOUFL']) return; const S = G.sheets, cl = o => JSON.parse(JSON.stringify(o));
+  const strip = sh => { delete sh._c; return sh; };
+  const mk = (base, extra, inAdd, note) => {
+    const sh = cl(S[base]); sh.in = Object.assign(sh.in || {}, inAdd || {}); sh.derived = base; sh.note = note;
+    let mx = Math.max(...sh.rows.map(r => r.r)) + 1;
+    sh.rows = sh.rows.filter(r => r.a !== 'A5020');                         // plus de compas
+    sh.rows.forEach(r => { if (r.a === 'A5017') r.hn = 1; });   // paumelles : qté = nombre choisi sur le dessin
+    extra.forEach(x => sh.rows.push(Object.assign({ r: mx++, f: null, e: 0, p: 0 }, x)));
+    return strip(sh);
+  };
+  const obx = [{ a: 'AK5054', g: 1 }, { a: 'A5013', g: 1 }];
+  if (!S['F.OF 1VT']) S['F.OF 1VT'] = mk('F.SOUFL', [{ a: 'A3001', g: 1 }], null, 'Dérivée du soufflet MEVA : paumelles + poignée.');
+  if (!S['F.OB 1VT']) S['F.OB 1VT'] = mk('F.SOUFL', [{ a: 'A3001', g: 1 }, ...obx,
+    { a: 'D9024', f: '=(c("C3")-c("C5")-159)', g: 1, e: '90' }, { a: 'D9024', f: '=(c("C5")-159)', g: 1, e: '90' }], { C5: 300 }, 'Dérivée du soufflet MEVA : paumelles + poignée + kit oscillo-battant (tringle, crémone).');
+  if (S['F.OF 2VT'] && !S['F.OB 2VT']) { const sh = cl(S['F.OF 2VT']); let mx = Math.max(...sh.rows.map(r => r.r)) + 1; sh.derived = 'F.OF 2VT'; sh.note = 'Dérivée de F.OF 2VT MEVA + kit oscillo-battant sur un vantail (tringle).';
+    sh.rows.push({ r: mx++, a: 'AK5054', f: null, g: 1, e: 0, p: 0 }, { r: mx++, a: 'A3001', f: null, g: 1, e: 0, p: 0 }); S['F.OB 2VT'] = strip(sh); }
+}
+ensureMevaSheets();
+function applyGammeCustom() {
+  const C = (typeof DB !== 'undefined' && DB.gammeCustom) || {};
+  Object.entries(C).forEach(([gid, c]) => {
+    if (!GAMMES[gid]) { GAMMES[gid] = { mult: c.mult || 2.5, poseMult: 1, coef: .4, chute: 10, tar: {}, sheets: {} }; if (!GAM_ORDER.includes(gid)) GAM_ORDER.push(gid); if (!GAM_COMP.includes(gid)) GAM_COMP.push(gid); GAM_NAME[gid] = c.name || gid; }
+    const G = GAMMES[gid]; if (c.name) GAM_NAME[gid] = c.name;
+    ['mult', 'poseMult', 'coef', 'chute'].forEach(k => { if (c[k] != null) G[k] = c[k]; });
+    Object.entries(c.tar || {}).forEach(([k, v]) => { G.tar[k] = v; }); (c.delTar || []).forEach(k => { delete G.tar[k]; });
+    Object.entries(c.sheets || {}).forEach(([k, v]) => { G.sheets[k] = JSON.parse(JSON.stringify(v)); delete G.sheets[k]._c; });
+    (c.delSheets || []).forEach(k => { delete G.sheets[k]; });
+  });
+}
+function gcus(gid) { DB.gammeCustom = DB.gammeCustom || {}; return DB.gammeCustom[gid] = DB.gammeCustom[gid] || { tar: {}, delTar: [], sheets: {}, delSheets: [] }; }
+
+function tarifDlg(gid, tab) {
+  gid = gid || GAM_ORDER[0]; tab = tab || 'tar';
+  const G = GAMMES[gid], MG = ((DB.currencies.find(x => x.code === 'MGA') || {}).rate) || 1;
+  const gsel = `<select id="te-g" class="ra-input">${GAM_ORDER.map(k => `<option value="${k}"${k === gid ? ' selected' : ''}>${esc(GAM_NAME[k] || k)}</option>`).join('')}</select>`;
+  const co = gcus(gid);
+  let body = `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><b>Gamme / fournisseur :</b> ${gsel}<button class="win-btn" id="te-new">＋ Nouvelle gamme</button>
+    <span style="flex:1"></span><button class="win-btn" id="te-exp">⬇ Exporter (.json)</button><button class="win-btn" id="te-imp">⬆ Importer (.json)</button></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:12px"><label>Coefficient de vente <input id="te-mult" class="ra-input" style="width:70px" value="${G.mult}"></label><label>Chute profilés % <input id="te-chute" class="ra-input" style="width:70px" value="${G.chute}"></label><label>Coef. main-d'œuvre <input id="te-coef" class="ra-input" style="width:70px" value="${G.coef}"></label></div>
+    <div style="display:flex;gap:4px;margin-bottom:6px"><button class="win-btn" data-tab="tar" style="${tab === 'tar' ? 'font-weight:700;background:#dbeafe' : ''}">Tarif (prix des pièces)</button><button class="win-btn" data-tab="fic" style="${tab === 'fic' ? 'font-weight:700;background:#dbeafe' : ''}">Fiches de débit et formules</button><button class="win-btn" data-tab="aide" style="${tab === 'aide' ? 'font-weight:700;background:#dbeafe' : ''}">Aide</button></div>`;
+  if (tab === 'tar') {
+    body += `<div style="margin-bottom:4px"><input id="te-q" class="ra-input" placeholder="Rechercher un code ou une désignation…" style="width:300px"> <button class="win-btn" id="te-add">＋ Ajouter une pièce</button> <span style="font-size:11px;color:#666">Prix en Ariary (MGA) · longueur de barre en m (1 pour les pièces vendues à l'unité)</span></div><div style="max-height:380px;overflow:auto;border:1px solid #ccd"><table id="te-t" style="width:100%"><thead><tr><th>Code</th><th>Désignation</th><th>Prix (Ar)</th><th>Barre (m)</th><th></th></tr></thead><tbody></tbody></table></div>`;
+  } else if (tab === 'fic') {
+    const names = Object.keys(G.sheets);
+    body += `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><select id="te-s" class="ra-input">${names.map(n => `<option>${esc(n)}</option>`).join('')}</select><button class="win-btn" id="te-sdup">⧉ Dupliquer cette fiche…</button><button class="win-btn" id="te-sdel">🗑 Supprimer</button><button class="win-btn" id="te-snew">＋ Nouvelle fiche vide</button></div><div id="te-sed"></div>`;
+  } else body += `<div style="font-size:12px;line-height:1.5;max-width:680px"><b>Comment ajouter un nouveau tarif / débit / formule ?</b><ol><li><b>Gamme</b> : choisissez le fournisseur (ou « Nouvelle gamme » pour un nouveau fournisseur), réglez coefficient de vente et chute.</li><li><b>Tarif</b> : ajoutez chaque pièce avec son code, sa désignation, son prix en Ariary et la longueur de la barre (5,8 m pour un profilé, 1 pour une pièce).</li><li><b>Fiche de débit</b> : une fiche = un type de menuiserie (Fixe, Soufflet, 2 vantaux, coulissant…). Le plus rapide : <i>Dupliquer</i> une fiche proche, puis changer les codes et formules. Chaque ligne = un profilé / accessoire : <b>Référence</b> (code ou formule), <b>Longueur</b> (formule en mm), <b>Quantité</b>, <b>Angle</b> (45/90), <b>Pose</b> (0/1).</li><li><b>Formules</b> : <code>=c("C2")</code> = largeur, <code>c("C3")</code> = hauteur, <code>c("G2")</code> etc. = paramètres de la fiche ; opérations + − * / et test <code>(c("G3")==2)?A:B</code> ; arrondis RU (haut), RD (bas), RO (proche). Exemple : montant d'ouvrant <code>=(c("C3")-46)</code>.</li><li>Cliquez <b>Appliquer</b> : le devis, la fiche de fabrication et les coupes utilisent aussitôt la nouvelle fiche. Tout est sauvegardé avec le projet ; <b>Exporter</b> permet de partager vos tarifs.</li></ol><b>Fiche absente chez un fournisseur ?</b> Dupliquez la fiche voisine (ex. MEVA : F.SOUFL → F.OF 1VT) puis ajustez paumelles / poignée.</div>`;
+  const d = dlg({ title: 'Tarifs, débits et formules', width: 900, body, buttons: [{ label: 'Appliquer et fermer', fn: () => { applyGammeCustom(); mutate(() => { }, 'Tarifs / fiches mis à jour'); } }, { label: 'Annuler' }] });
+  const q = id => d.el.querySelector(id), qa = s => [...d.el.querySelectorAll(s)];
+  const reopen = (g, t) => { document.querySelectorAll('.modal-backdrop').forEach(x => x.remove()); tarifDlg(g || q('#te-g').value, t || tab); };
+  q('#te-g').onchange = () => reopen(q('#te-g').value, tab);
+  qa('[data-tab]').forEach(b => b.onclick = () => reopen(gid, b.dataset.tab));
+  const num = v => { const x = parseFloat(String(v).replace(',', '.')); return isFinite(x) ? x : 0; };
+  ['mult', 'chute', 'coef'].forEach(k => q('#te-' + k).onchange = e => { co[k] = num(e.target.value); G[k] = co[k]; });
+  q('#te-new').onclick = () => promptDlg('Nouvelle gamme', 'Nom du fournisseur / de la gamme', '', nm => { if (!nm) return; const id = 'g' + nm.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 8); DB.gammeCustom = DB.gammeCustom || {}; DB.gammeCustom[id] = { name: nm, mult: 2.5, tar: {}, delTar: [], sheets: {}, delSheets: [] }; applyGammeCustom(); reopen(id, 'tar'); });
+  q('#te-exp').onclick = () => download('LOGICAL_tarifs_' + gid + '.json', JSON.stringify({ gid, name: GAM_NAME[gid], mult: G.mult, chute: G.chute, coef: G.coef, tar: G.tar, sheets: G.sheets }), 'application/json');
+  q('#te-imp').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json'; i.onchange = () => { const f = i.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result), c = gcus(gid); Object.entries(o.tar || {}).forEach(([k, v]) => c.tar[k] = v); Object.entries(o.sheets || {}).forEach(([k, v]) => c.sheets[k] = v); applyGammeCustom(); toast('Import terminé'); reopen(gid, tab); } catch (e) { toast('Fichier invalide'); } }; r.readAsText(f); }; i.click(); };
+  if (tab === 'tar') {
+    const tb = q('#te-t tbody'), draw = () => { const f = (q('#te-q').value || '').toLowerCase(); const rows = Object.entries(G.tar).filter(([k, v]) => !f || k.toLowerCase().includes(f) || (v[0] || '').toLowerCase().includes(f)).slice(0, 250);
+      tb.innerHTML = rows.map(([k, v]) => `<tr data-k="${esc(k)}"><td><b>${esc(k)}</b></td><td><input class="ra-input" data-f="0" value="${esc(v[0])}" style="width:100%"></td><td><input class="ra-input" data-f="1" value="${Math.round(v[1] * 100) / 100}" style="width:100px;text-align:right"></td><td><input class="ra-input" data-f="2" value="${v[2]}" style="width:60px;text-align:right"></td><td><a href="#" data-del style="color:#c00">✕</a></td></tr>`).join('') + (Object.keys(G.tar).length > 250 && !f ? '<tr><td colspan=5 style="color:#666">… 250 premières lignes — utilisez la recherche</td></tr>' : '');
+      tb.querySelectorAll('input').forEach(inp => inp.onchange = () => { const k = inp.closest('tr').dataset.k, v = G.tar[k].slice(), fi = +inp.dataset.f; v[fi] = fi === 0 ? inp.value : num(inp.value); G.tar[k] = v; co.tar[k] = v; });
+      tb.querySelectorAll('[data-del]').forEach(a => a.onclick = ev => { ev.preventDefault(); const k = a.closest('tr').dataset.k; delete G.tar[k]; delete co.tar[k]; if (!co.delTar.includes(k)) co.delTar.push(k); draw(); }); };
+    q('#te-q').oninput = draw; draw();
+    q('#te-add').onclick = () => promptDlg('Nouvelle pièce', 'Code de la pièce', '', k => { if (!k) return; k = k.trim(); G.tar[k] = ['Nouvelle pièce', 0, 5.8]; co.tar[k] = G.tar[k]; co.delTar = co.delTar.filter(x => x !== k); q('#te-q').value = k; draw(); });
+  }
+  if (tab === 'fic') {
+    const sel = q('#te-s'), ed = q('#te-sed');
+    const show = () => { const nm = sel.value, sh = G.sheets[nm]; if (!sh) { ed.innerHTML = '<i>Aucune fiche</i>'; return; }
+      const inp = Object.entries(sh.in || {}).map(([k, v]) => k + '=' + v).join('\n');
+      ed.innerHTML = `<div style="display:flex;gap:10px"><div style="flex:1"><b>Lignes de débit</b> <span style="font-size:11px;color:#666">(référence = code ou formule ; longueur en mm ; quantité)</span><div style="max-height:330px;overflow:auto;border:1px solid #ccd"><table style="width:100%;font-size:11px"><thead><tr><th>Réf.</th><th>Longueur (formule)</th><th>Qté</th><th>Angle</th><th>Pose</th><th></th></tr></thead><tbody>${sh.rows.map((r, i) => `<tr data-i="${i}"><td><input class="ra-input" data-k="a" value="${esc(r.a == null ? '' : r.a)}" style="width:150px"></td><td><input class="ra-input" data-k="f" value="${esc(r.f == null ? '' : r.f)}" style="width:210px"></td><td><input class="ra-input" data-k="g" value="${esc(r.g == null ? '' : r.g)}" style="width:100px"></td><td><input class="ra-input" data-k="e" value="${esc(r.e == null ? '' : r.e)}" style="width:40px"></td><td><input type="checkbox" data-k="p"${r.p ? ' checked' : ''}></td><td><a href="#" data-rd style="color:#c00">✕</a></td></tr>`).join('')}</tbody></table></div><button class="win-btn" id="te-radd">＋ Ligne</button></div>
+        <div style="width:210px"><b>Paramètres d'entrée</b><br><span style="font-size:11px;color:#666">un par ligne : C2=largeur, C3=hauteur, G2=…</span><textarea id="te-in" class="ra-input" style="width:100%;height:130px">${esc(inp)}</textarea></div></div>`;
+      const sync = () => { ed.querySelectorAll('tbody tr').forEach(tr => { const r = sh.rows[+tr.dataset.i]; tr.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k; let v = el.type === 'checkbox' ? (el.checked ? 1 : 0) : el.value; if (k === 'g' || k === 'f' || k === 'a') { if (v === '') v = null; else if (!isNaN(+v) && k !== 'a') v = +v; } r[k] = v; }); }); sh.in = {}; (ed.querySelector('#te-in').value || '').split('\n').forEach(l => { const m = /^\s*([A-Z]+\d+)\s*=\s*(.+?)\s*$/.exec(l); if (m) sh.in[m[1]] = isNaN(+m[2]) ? m[2] : +m[2]; }); delete sh._c; co.sheets[nm] = sh; co.delSheets = co.delSheets.filter(x => x !== nm); };
+      ed.oninput = ed.onchange = sync;
+      ed.querySelector('#te-radd').onclick = () => { sync(); const mx = Math.max(0, ...sh.rows.map(r => r.r || 0)); sh.rows.push({ r: mx + 1, a: 'CODE', f: '=c("C2")', g: 2, e: '45', p: 0 }); co.sheets[nm] = sh; show(); };
+      ed.querySelectorAll('[data-rd]').forEach(a => a.onclick = ev => { ev.preventDefault(); sync(); sh.rows.splice(+a.closest('tr').dataset.i, 1); co.sheets[nm] = sh; show(); }); };
+    sel.onchange = show; show();
+    q('#te-sdup').onclick = () => promptDlg('Dupliquer la fiche', 'Nom de la nouvelle fiche (ex. F.OF 1VT)', sel.value + ' (copie)', nm => { if (!nm || G.sheets[nm]) return toast('Nom vide ou déjà utilisé'); const c2 = JSON.parse(JSON.stringify(G.sheets[sel.value])); delete c2._c; G.sheets[nm] = c2; co.sheets[nm] = c2; reopen(gid, 'fic'); });
+    q('#te-sdel').onclick = () => { const nm = sel.value; delete G.sheets[nm]; delete co.sheets[nm]; if (!co.delSheets.includes(nm)) co.delSheets.push(nm); reopen(gid, 'fic'); };
+    q('#te-snew').onclick = () => promptDlg('Nouvelle fiche', 'Nom de la fiche', '', nm => { if (!nm || G.sheets[nm]) return toast('Nom vide ou déjà utilisé'); G.sheets[nm] = { in: { C1: 1, C2: 1000, C3: 1000 }, hc: {}, rows: [{ r: 1, a: 'CODE', f: '=c("C2")', g: 2, e: '45', p: 0 }] }; co.sheets[nm] = G.sheets[nm]; reopen(gid, 'fic'); });
+  }
+}
+ACT.tarifEd = () => tarifDlg();
 
 /* =====================================================================
    LOGICAL — 04g : PERFORMANCES & CALCULS NORMATIFS
@@ -3512,8 +3820,8 @@ function repCSS() {
 .pos{border:1px solid #b9c3cf;margin-bottom:10px}.pos-h{background:#e7edf4;padding:4px 8px;font-weight:700;display:flex;justify-content:space-between}.pos-b{display:flex;gap:12px;padding:8px}.pos-b img{width:250px;height:215px;object-fit:contain;border:1px solid #ddd;flex-shrink:0}.pos-i{flex:1;font-size:${s - 1}px;line-height:1.55}.pos-i table td{padding:1px 4px;border:none}
 .rc{border:1px solid #9fb0cc;margin-bottom:10px;page-break-inside:avoid}.rc-h{background:#c9d6ee;padding:3px 8px;font-weight:700;border-bottom:1px solid #9fb0cc}
 .rc table{margin:0}.rc td{border-bottom:1px solid #d5dcea;padding:2px 8px}.rc tr:nth-child(even) td{background:#f3f6fb}.rc td:first-child{width:24%;color:#333}
-.rc-b{display:flex}.rc-d{border-right:1px solid #9fb0cc;border-top:1px solid #9fb0cc;padding:4px;text-align:center;width:462px;flex-shrink:0;font-size:${s - 2}px}.rc-d img{width:450px;object-fit:contain;display:block}
-.rc-v{flex:1;border-top:1px solid #9fb0cc}.rc-v .vh{background:#c9d6ee;padding:2px 8px;font-weight:700;border-bottom:1px solid #9fb0cc}
+.rc-b{display:flex}.rc-d{border-right:1px solid #9fb0cc;border-top:1px solid #9fb0cc;padding:4px;text-align:center;width:452px;flex-shrink:0;font-size:${s - 2}px}.rc-d img{width:440px;object-fit:contain;display:block}.rc-i td:first-child{width:34%}.rc-v table{font-size:.9em}
+.cpl{margin:0;padding:1px 4px 1px 16px;font-size:.8em;line-height:1.1}.rc-v .vh{padding:1px 8px}.rc-v td{padding-top:1px;padding-bottom:1px}.rc.big .rc-b{flex-direction:column}.rc.big .rc-d{width:auto;border-right:0}.rc.big .rc-d img{width:700px}.rc.big .rc-v{column-count:2;column-gap:0}.rc.big .rc-v>*{break-inside:avoid}.rc-v{flex:1;border-top:1px solid #9fb0cc}.rc-v .vh{background:#c9d6ee;padding:2px 8px;font-weight:700;border-bottom:1px solid #9fb0cc}
 .rcc{display:grid;grid-template-columns:36% 1fr;grid-template-rows:auto 1fr}.rcc .rc-h{grid-column:1/3}.rcc>table{font-size:.86em}.rcc>table td{padding:1px 6px}.rcc .rc-b{grid-column:2;grid-row:2;border-left:1px solid #9fb0cc}.rcc .rc-d{width:262px;border-top:0}.rcc .rc-d img{width:250px}.rcc .rc-v{border-top:0}.rcc{margin-bottom:6px}
 .kv td:first-child{color:#555;width:38%}.box{border:1px solid #b9c3cf;padding:8px 10px;margin:6px 0;background:#fafcfe}.big{font-size:${s + 6}px;font-weight:700;color:${c}}
 .lbl{display:inline-block;width:248px;height:118px;border:1.5px dashed #444;margin:0 6px 8px 0;padding:6px 8px;vertical-align:top;font-size:${s - 1}px;line-height:1.35}.lbl b{font-size:${s + 3}px}
@@ -3540,18 +3848,31 @@ function repPlan(p, R) {
   return { title: 'Plan de principe', blocks: b };
 }
 function repDrawC(c) { return Math.round(Math.max(120, Math.min(185, 250 * (c.height / c.width) * .85 + 50))); }
-function repDrawH(c) { const mx = OPT.perSheet >= 2 ? 255 : 380; return Math.round(Math.max(OPT.perSheet >= 2 ? 205 : 230, Math.min(mx, 450 * (c.height / c.width) * .85 + 110))); }
+function repDrawH(c) { const maxH = (typeof PG !== 'undefined' ? PG.h - 2 * PG.my - PG.head - PG.foot - 12 : 980), per = Math.max(1, OPT.perSheet || 1); return per === 1 ? 400 : Math.round(Math.max(220, Math.min(560, (maxH - 215) / per - 62))); }   // 1 position/feuille : grand dessin pleine largeur ; sinon il occupe l'espace restant
+function profInfo(c) {   // série de profilés (sans nom de fournisseur si masqué) : dormant / ouvrant / épaisseur
+  const fp = pf(c.frameProfile), sp = pf(c.sashProfile), g = (typeof gamOf === 'function') ? gamOf(c) : '';
+  const parts = []; if (fp) parts.push('Dormant ' + (OPT.hideSupplier ? 'section ' + (fp.face || '') + ' mm' : fp.code + ' (' + (fp.face || '') + ' mm)')); if (sp) parts.push('Ouvrant ' + (OPT.hideSupplier ? 'section ' + (sp.face || '') + ' mm' : sp.code + ' (' + (sp.face || '') + ' mm)'));
+  if (g && !OPT.hideSupplier) parts.push('gamme ' + (GAM_NAME[g] || g)); return parts.join(' · ') || 'Aluminium thermolaqué';
+}
+function compoLists(A) {   // désignations seules (sans quantités)
+  const u = a => [...new Set(a.filter(Boolean).map(x => String(x).replace(/ \(pose\)$/, '')))];
+  return { prof: u(A.lines.filter(l => l.group === 'Profilés').map(l => l.desc)), vit: u(A.panes.map(q => q.desc)), acc: u(A.lines.filter(l => ['Quincaillerie', 'Accessoires', 'Préfabriqué'].includes(l.group)).map(l => l.desc)) };
+}
+function compoHTML(A) {
+  const L = compoLists(A), blk = (t, a) => a.length ? `<div class="vh">${t}</div><ul class="cpl">${a.map(x => '<li>' + esc(x) + '</li>').join('')}</ul>` : '';
+  return blk('Profilés', L.prof) + blk('Vitrages', L.vit) + blk('Quincaillerie & accessoires', L.acc);
+}
 function repDevis(p, R) {
   const b = [clientBox(p), `<div style="margin:6px 0">${esc(p.texts.intro)}</div>`];
   R.comps.forEach((x, xi) => {
     if (OPT.perSheet >= 1 && xi > 0 && xi % OPT.perSheet === 0) b.push('<!--PB-->');
     const c = x.comp, A = x.A, col = colorOf(c), gls = [...new Set(A.panes.map(q => q.desc))].join(' ; ');
-    b.push(`<div class="rc"><div class="rc-h">${esc(c.code)} - ${esc(c.name)}</div><table><tbody><tr><td>Taille</td><td>${c.width} mm × ${c.height} mm</td></tr><tr><td>Système des profils</td><td>${OPT.hideSupplier ? 'Aluminium thermolaqué' : esc(sysOf(c).name) + ' (' + esc(c.supplier || 'RA') + ')'}</td></tr><tr><td>Couleurs</td><td>${esc(c.color)} — ${esc(col.name)}</td></tr><tr><td>Quincaillerie</td><td>${OPT.hideSupplier ? 'Quincaillerie de qualité' : esc(c.hwSystem)}</td></tr><tr><td>Vitrages</td><td>${esc(gls)}</td></tr>${c.comments ? `<tr><td>Remarque</td><td>${esc(c.comments)}</td></tr>` : ''}</tbody></table><div class="rc-b"><div class="rc-d"><img src="${groupDataURL(c, 450, repDrawH(c), { dpr: 3, fontScale: .75, margin: 36, mirror: false, labels: false, dimMode: 'report', detail: OPT.detail, margin: 54 })}" style="height:${repDrawH(c)}px">Vue de l'intérieur</div><div class="rc-v"><div class="vh">Valeurs calculées</div><table><tbody><tr><td>Quantité</td><td class="n">${c.qty} pcs</td></tr><tr><td>Surface</td><td class="n">${fmt(A.m.area)} m²</td></tr><tr><td>Prix unitaire</td><td class="n">${money(x.unitSale)}</td></tr><tr><td><b>Total</b></td><td class="n"><b>${money(x.totalSale)}</b></td></tr></tbody></table></div></div></div>`);
+    b.push(`<div class="rc${(OPT.perSheet||1) === 1 ? ' big' : ''}"><div class="rc-h">${esc(c.code)} - ${esc(c.name)} &nbsp;·&nbsp; ${c.width} × ${c.height} mm</div><div class="rc-b"><div class="rc-d"><img src="${groupDataURL(c, (OPT.perSheet||1) === 1 ? 700 : 440, repDrawH(c), { dpr: 3, fontScale: .8, mirror: false, labels: true, dimMode: 'report', detail: OPT.detail, margin: 40 })}" style="height:${repDrawH(c)}px"><div>Vue de l'intérieur</div></div><div class="rc-v"><table class="rc-i"><tbody><tr><td>Système des profils</td><td>${OPT.hideSupplier ? 'Aluminium thermolaqué' : esc(sysOf(c).name) + ' (' + esc(c.supplier || 'RA') + ')'}</td></tr><tr><td>Profilés</td><td>${esc(profInfo(c))}</td></tr><tr><td>Couleurs</td><td>${esc(c.color)} — ${esc(col.name)}</td></tr><tr><td>Quincaillerie</td><td>${OPT.hideSupplier ? 'Quincaillerie de qualité' : esc(c.hwSystem)}</td></tr><tr><td>Vitrages</td><td>${esc(gls)}</td></tr>${c.comments ? `<tr><td>Remarque</td><td>${esc(c.comments)}</td></tr>` : ''}</tbody></table>${compoHTML(A)}<div class="vh">Valeurs calculées</div><table><tbody><tr><td>Quantité</td><td class="n">${c.qty} pcs</td></tr><tr><td>Surface</td><td class="n">${fmt(A.m.area)} m²</td></tr><tr><td>Prix unitaire</td><td class="n">${money(x.unitSale)}</td></tr><tr><td><b>Total</b></td><td class="n"><b>${money(x.totalSale)}</b></td></tr></tbody></table></div></div></div>`);
   });
   return { title: 'Devis client', blocks: b.concat(finalBlocks(p, R)) };
 }
 function repOffre(p, R) {
-  const rows = R.comps.map(x => { const c = x.comp; return [esc(c.code), `<b>${esc(c.name)}</b><br><span style="color:#555">${OPT.hideSupplier ? 'Aluminium' : esc(sysOf(c).name)} — ${esc(c.color)} — ${esc(compDesc(c))}</span>`, `${c.width} × ${c.height}`, c.qty, money(x.unitSale), money(x.totalSale)]; });
+  const rows = R.comps.map(x => { const c = x.comp; return [esc(c.code), `<b>${esc(c.name)}</b><br><span style="color:#555">${OPT.hideSupplier ? 'Aluminium' : esc(sysOf(c).name)} — ${esc(c.color)} — ${esc(compDesc(c))}</span>${(() => { const L = compoLists(x.A); return '<br><span style="color:#555;font-size:.9em">' + [L.prof.length ? 'Profilés : ' + L.prof.map(esc).join(', ') : '', L.vit.length ? 'Vitrage : ' + L.vit.map(esc).join(', ') : '', L.acc.length ? 'Accessoires : ' + L.acc.map(esc).join(', ') : ''].filter(Boolean).join('<br>') + '</span>'; })()}`, `${c.width} × ${c.height}`, c.qty, money(x.unitSale), money(x.totalSale)]; });
   rows.push(Object.assign(['', '<b>Total des positions</b>', '', R.comps.reduce((a, x) => a + x.comp.qty, 0), '', money(R.comps.reduce((a, x) => a + x.totalSale, 0))], { _tot: 1 }));
   return { title: 'Offre', blocks: [clientBox(p), `<div style="margin:6px 0">${esc(p.texts.intro)}</div>`].concat(tblBlocks(['Pos.', 'Désignation', 'Dimensions (mm)', 'Qté', 'P.U.', 'Total'], rows, { num: [3, 4, 5] }, 14), finalBlocks(p, R)) };
 }
@@ -3562,7 +3883,7 @@ function repRecap(p, R) {
   const rows2 = R.comps.map(x => [esc(x.comp.code + '. ' + x.comp.name), x.comp.qty, money(x.unitProd), money(x.unitSale), money(x.totalSale), fmt(R.ht ? x.totalSale / R.baseSale * 100 : 0, 1) + ' %']);
   return { title: 'Récapitulatif', blocks: ['<h2>Récapitulatif par groupe</h2>', rtable(['Groupe', 'Coût production', 'Valeur vente', 'Marge'], rows, { num: [1, 2, 3] }), '<h2>Par position</h2>', rtable(['Position', 'Qté', 'Coût unit.', 'Prix unit.', 'Total vente', '% du total'], rows2, { num: [1, 2, 3, 4, 5] }), totalsBlock(p, R)] };
 }
-function repFicheH(c) { return Math.round(Math.max(230, Math.min(400, 690 * (c.height / c.width) * .8 + 120))); }
+function repFicheH(c) { return Math.round(Math.max(260, Math.min(640, 690 * (c.height / c.width) * 1.05 + 130))); }
 function repFiche(p, R) {
   const b = [];
   R.comps.forEach(x => {
@@ -3570,6 +3891,7 @@ function repFiche(p, R) {
     const secRows = leaves(c).map(l => { const cr = L.cells.find(q => q.node === l), pn = A.panes.filter(q => q.pos && String(q.pos).startsWith(l.id)); return [esc(l.id), esc(l.sp && SP_FAM[l.sp] ? SP_FAM[l.sp].n : l.opening), cr ? `${Math.round(cr.x1 - cr.x0)} × ${Math.round(cr.y1 - cr.y0)}` : '', cr && cr.ap ? `${Math.round(cr.ap.w)} × ${Math.round(cr.ap.h)}` : '', esc(l.sp ? '—' : (pn[0] ? pn[0].desc : (DB.glasses.find(g => g.code === l.glass) || {}).name || l.glass || '')), esc(l.sp ? '—' : (l.fixMode === 'Parclose' || !l.fixMode ? (pf(l.parclose) || {}).code || '' : l.fixMode)), esc([l.handle ? 'Poignée ' + l.handle : '', l.antipanic ? 'Anti-panique' : '', l.moustiquaire ? 'Moustiquaire ' + l.moustiquaire : '', l.volet ? 'Volet ' + l.volet : '', l.serrure === false ? '' : (isDoor(l.opening) ? 'Serrure' : '')].filter(Boolean).join(', '))]; });
     b.push(`<h2>Fiche de fabrication — ${esc(c.code)}. ${esc(c.name)} (× ${c.qty})</h2><div class="pos"><div class="pos-b" style="flex-direction:column;align-items:center"><img style="width:690px;height:${repFicheH(c)}px;object-fit:contain;border:1px solid #ccd" src="${groupDataURL(c, 690, repFicheH(c), { dpr: 2.5, fontScale: .85, mirror: false, labels: true, detail: OPT.detail, margin: 62 })}"><div style="font-size:10px;color:#555">Vue de l'intérieur — échelle réduite, cotes en mm</div></div><div class="pos-i" style="padding:0 8px 8px"><table class="kv"><tbody><tr><td>Dimensions hors-tout</td><td>${c.width} × ${c.height} mm</td><td>Système</td><td>${esc(c.system)}</td></tr><tr><td>Couleur</td><td>${esc(c.color)}</td><td>Dormant</td><td>${esc(L.P.frame.code)} (coupe ${c.cutMode}°)</td></tr><tr><td>Ouvrant</td><td>${esc(c.sashProfile)}</td><td>Montant / traverse</td><td>${esc(c.mullionProfile)}</td></tr><tr><td>Couvre-joint</td><td>${c.cj ? 'CJ' + c.cj + ' (' + ['T', 'B', 'L', 'R'].filter(s => cjSides(c)[s]).map(s => ({ T: 'haut', B: 'bas', L: 'gauche', R: 'droit' })[s]).join(', ') + ')' : 'Sans'}</td><td>Poids estimé</td><td>${fmt(A.m.weight, 1)} kg</td></tr></tbody></table></div></div>`);
     b.push(`<h3>Détail des sections</h3>` + rtable(['Sect.', 'Ouverture / composant', 'Section (mm)', 'Ouverture libre (mm)', 'Vitrage', 'Fixation', 'Accessoires'], secRows, {}));
+    if (A.cot && A.cot.note) b.push(`<div class="box" style="border-color:#d97706;background:#fffbeb">⚠ ${esc(A.cot.note)}</div>`);
     b.push(`<h3>Coupes de profilés</h3>` + rtable(['Profilé', 'Désignation', 'Pos.', 'Longueur (mm)', 'Angle'], A.cuts.map(q => [esc(q.pcode), esc(q.desc), esc(q.pos), q.len, q.ang + '°']), { num: [3] }));
     b.push(`<h3>Vitrages</h3>` + rtable(['Pos.', 'Code', 'Désignation', 'Dim. verre (mm)', 'Vue (mm)', 'm²'], A.panes.map(q => [esc(q.pos), esc(q.code), esc(q.desc), `${q.w} × ${q.h}`, `${q.vw} × ${q.vh}`, fmt(q.area)]), { num: [5] }));
     b.push(`<h3>Quincaillerie & accessoires</h3>` + rtable(['Code', 'Désignation', 'Quantité', 'Unité'], A.lines.filter(l => ['Quincaillerie', 'Accessoires', 'Préfabriqué', 'Ajouts manuels'].includes(l.group)).map(l => [esc(l.code), esc(l.desc), fmt(l.qty, l.unit === 'pcs' ? 0 : 2), esc(l.unit)]), { num: [2] }));
@@ -3664,7 +3986,7 @@ function repFabDet(p, R) {
   const b = [`<div class="box"><b>Projet ${esc(p.code)} — ${esc(p.name)}</b> · Client : ${esc(p.client.name) || '—'} · Date : ${esc(p.date)}</div>`];
   R.comps.forEach(x => {
     const c = x.comp, A = x.A, L = A.L, col = colorOf(c), gls = [...new Set(A.panes.map(q => q.desc))].join(' ; ');
-    b.push(`<div class="rc"><div class="rc-h">${esc(c.code)} - ${esc(c.name)} — FABRICATION × ${c.qty}</div><table><tbody><tr><td>Taille</td><td>${c.width} mm × ${c.height} mm</td></tr><tr><td>Système</td><td>${esc(sysOf(c).name)}</td></tr><tr><td>Couleur</td><td>${esc(c.color)} — ${esc(col.name)}</td></tr><tr><td>Dormant / coupe</td><td>${esc(L.P.frame.code)} — ${c.cutMode}°</td></tr><tr><td>Ouvrant / montant</td><td>${esc(c.sashProfile)} / ${esc(c.mullionProfile)}</td></tr><tr><td>Quincaillerie</td><td>${esc(c.hwSystem)}</td></tr><tr><td>Vitrages</td><td>${esc(gls)}</td></tr>${c.comments ? `<tr><td>Remarque</td><td>${esc(c.comments)}</td></tr>` : ''}</tbody></table><div class="rc-b"><div class="rc-d"><img src="${groupDataURL(c, 450, repDrawH(c), { dpr: 3, fontScale: .72, mirror: false, labels: false, dimMode: 'report', detail: OPT.detail, margin: 54 })}" style="height:${repDrawH(c)}px">Vue de l'intérieur</div><div class="rc-v"><div class="vh">Besoin</div><table><tbody><tr><td>Quantité</td><td class="n">${c.qty} pcs</td></tr><tr><td>Surface</td><td class="n">${fmt(A.m.area)} m²</td></tr><tr><td>Poids</td><td class="n">${fmt(A.m.weight * c.qty, 1)} kg</td></tr><tr><td>Pièces profilé</td><td class="n">${A.cuts.length * c.qty}</td></tr><tr><td>Main-d'œuvre</td><td class="n">${fmt(Object.values(A.lab).reduce((a, b) => a + b, 0) * c.qty, 2)} h</td></tr></tbody></table></div></div></div>`);
+    b.push(`<div class="rc"><div class="rc-h">${esc(c.code)} - ${esc(c.name)} — FABRICATION × ${c.qty}</div><table><tbody><tr><td>Taille</td><td>${c.width} mm × ${c.height} mm</td></tr><tr><td>Système</td><td>${esc(sysOf(c).name)}</td></tr><tr><td>Couleur</td><td>${esc(c.color)} — ${esc(col.name)}</td></tr><tr><td>Dormant / coupe</td><td>${esc(L.P.frame.code)} — ${c.cutMode}°</td></tr><tr><td>Ouvrant / montant</td><td>${esc(c.sashProfile)} / ${esc(c.mullionProfile)}</td></tr><tr><td>Quincaillerie</td><td>${esc(c.hwSystem)}</td></tr><tr><td>Vitrages</td><td>${esc(gls)}</td></tr>${c.comments ? `<tr><td>Remarque</td><td>${esc(c.comments)}</td></tr>` : ''}</tbody></table><div class="rc-b"><div class="rc-d"><img src="${groupDataURL(c, 440, repDrawH(c), { dpr: 3, fontScale: .72, mirror: false, labels: false, dimMode: 'report', detail: OPT.detail, margin: 54 })}" style="height:${repDrawH(c)}px">Vue de l'intérieur</div><div class="rc-v"><div class="vh">Besoin</div><table><tbody><tr><td>Quantité</td><td class="n">${c.qty} pcs</td></tr><tr><td>Surface</td><td class="n">${fmt(A.m.area)} m²</td></tr><tr><td>Poids</td><td class="n">${fmt(A.m.weight * c.qty, 1)} kg</td></tr><tr><td>Pièces profilé</td><td class="n">${A.cuts.length * c.qty}</td></tr><tr><td>Main-d'œuvre</td><td class="n">${fmt(Object.values(A.lab).reduce((a, b) => a + b, 0) * c.qty, 2)} h</td></tr></tbody></table></div></div></div>`);
     b.push(`<h3>${esc(c.code)} — Coupes de profilés (par pièce, × ${c.qty})</h3>` + rtable(['Profilé', 'Désignation', 'Pos.', 'Longueur (mm)', 'Angle', 'Qté totale'], A.cuts.map(q => [esc(q.pcode), esc(q.desc), esc(q.pos), q.len, q.ang + '°', c.qty]), { num: [3, 5] }));
     b.push(`<h3>${esc(c.code)} — Vitrages</h3>` + rtable(['Pos.', 'Code', 'Désignation', 'Dim. verre (mm)', 'Vue (mm)', 'Qté'], A.panes.map(q => [esc(q.pos), esc(q.code), esc(q.desc), `${q.w} × ${q.h}`, `${q.vw} × ${q.vh}`, c.qty]), { num: [5] }));
     const hw = A.lines.filter(l => ['Quincaillerie', 'Accessoires', 'Préfabriqué'].includes(l.group));
